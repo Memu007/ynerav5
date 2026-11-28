@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ynera · video vertical</title>
+<!--
+  Video vertical 1080×1920, 38 s. Se exporta con `node video/render.js`.
+  Cada escena es una <section class="sc"> con su entrada (--in) y salida (--out) en segundos.
+  Los elementos con clase .up entran en el segundo absoluto indicado en --d.
+  Los textos salen de index.html; si cambian allí, actualizarlos aquí.
+-->
+<style>
+@font-face{font-family:"Instrument Sans";src:url(../fonts/instrument-sans.woff2) format("woff2");font-weight:400 700}
+@font-face{font-family:"Ynera Rama";src:url(../fonts/ynera-rama.woff2) format("woff2");font-weight:400}
+:root{
+  --tinta:#17131F; --luz:#EAE8EE; --luz-2:#B9B5C4;
+  --root:#FF9A1F; --bark:#C58BFF; --leaf:#7FA4FF;
+  --f:"Instrument Sans",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html,body{width:1080px;height:1920px;overflow:hidden;background:var(--tinta);color:var(--luz);font-family:var(--f)}
+
+/* Escenas: aparecen en --in y se van en --out. */
+.sc{position:absolute;inset:0;opacity:0;animation:fin .6s ease calc(var(--in)*1s) both,fout .5s ease calc(var(--out)*1s) forwards}
+@keyframes fin{from{opacity:0}to{opacity:1}}
+@keyframes fout{from{opacity:1}to{opacity:0}}
+
+/* Escena 3D de la web, capturada por capítulo, con acercamiento lento. */
+.scene{position:absolute;left:0;top:0;width:1080px;height:960px;object-fit:cover;transform-origin:50% 45%;
+  animation:zoom calc((var(--out) - var(--in) + .6)*1s) linear calc(var(--in)*1s) both;
+  -webkit-mask-image:linear-gradient(#000 62%,transparent 98%);mask-image:linear-gradient(#000 62%,transparent 98%)}
+@keyframes zoom{from{transform:scale(1.03)}to{transform:scale(1.15)}}
+
+/* Entrada de textos. */
+.up{opacity:0;animation:up .7s cubic-bezier(.2,.7,.2,1) calc(var(--d)*1s) both}
+@keyframes up{from{opacity:0;transform:translateY(34px)}to{opacity:1;transform:none}}
+
+.logo{position:absolute;left:72px;top:150px;width:300px;color:var(--luz);z-index:5}
+.copy{position:absolute;left:72px;right:72px;top:1010px}
+.audience{font-size:34px;color:var(--luz-2);letter-spacing:.005em}
+.pre{font-size:56px;line-height:1.22;color:var(--luz-2);margin-top:40px}
+h1,h2,.big{font-family:"Ynera Rama",var(--f);font-weight:400;letter-spacing:-.014em}
+h1{font-size:132px;line-height:1.04;margin-top:44px}
+h2{font-size:92px;line-height:1.07;margin-top:30px}
+.tag{font-size:40px;color:var(--c);font-weight:500}
+.tag span{color:var(--luz-2);font-weight:400;font-size:34px;margin-left:16px}
+.rule{width:120px;height:4px;background:var(--c);margin-top:44px;transform-origin:left;animation:rule .7s ease calc(var(--d)*1s) both}
+@keyframes rule{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+.kicker{font-size:28px;letter-spacing:.14em;text-transform:uppercase;color:var(--luz-2);margin-top:30px}
+.line{font-size:44px;line-height:1.34;color:var(--luz);margin-top:16px}
+
+/* Proyectos: captura real dentro de una ventana. */
+.win{position:absolute;left:72px;right:72px;top:250px;height:1010px;border-radius:30px;overflow:hidden;background:#fff;
+  box-shadow:0 40px 120px rgb(0 0 0/.55),0 0 0 1px rgb(255 255 255/.12)}
+.win-bar{position:relative;z-index:2;height:64px;background:#231D2F;display:flex;align-items:center;gap:12px;padding:0 26px;color:var(--luz-2);font-size:24px}
+.win-bar i{width:16px;height:16px;border-radius:50%;background:rgb(255 255 255/.22)}
+.win-bar b{font-weight:400;margin-left:18px}
+.win img{display:block;width:100%;animation:pan calc((var(--out) - var(--in))*1s) ease-in-out calc((var(--in) + .5)*1s) both}
+@keyframes pan{from{transform:translateY(0)}to{transform:translateY(-190px)}}
+.project{position:absolute;left:72px;right:72px;top:1310px}
+.project h2{font-size:100px;margin-top:0}
+.project .meta{font-size:34px;color:var(--bark);margin-top:14px}
+.project .line{font-size:42px}
+.dim{opacity:.38}
+
+/* Cierre. */
+.close{position:absolute;left:72px;right:72px;top:1000px}
+.close .big{font-size:96px;line-height:1.07}
+.close .pre{font-size:48px;margin-top:30px}
+.pill{display:inline-block;margin-top:54px;padding:26px 44px;background:var(--luz);color:var(--tinta);font-size:46px;font-weight:600}
+.mail{font-size:36px;color:var(--luz-2);margin-top:26px}
+</style>
+</head>
+<body>
+
+<!-- Logo fijo durante todo el video. -->
+<svg class="logo" viewBox="-4 -4 491 118" role="img" aria-label="Ynera"><g fill="currentColor" transform="translate(0 -4)"><path d="M26.526 11.511 A54 54 0 0 1 81.474 11.511 L56.828 36.157 Q54 38.985 51.172 36.157 Z"/><path d="M13.918 21.813 L43.072 50.967 Q45.9 53.795 45.9 57.795 V111.389 A54 54 0 0 1 13.918 21.813 Z"/><path d="M94.082 21.813 L64.928 50.967 Q62.1 53.795 62.1 57.795 V111.389 A54 54 0 0 0 94.082 21.813 Z"/></g><g fill="currentColor" fill-rule="evenodd"><path d="M126 8 H149 L173 32 L197 8 H220 L184 44 Q181 47 181 52 V108 H165 V52 Q165 47 162 44 Z"/><path d="M212 108 V41 L223 36 Q227 34 227 38 V47 C232 39 240 34 250 34 C267 34 275 46 275 64 V108 H260 V65 C260 53 256 48 247 48 C236 48 227 57 227 70 V108 Z"/><path transform="translate(14.3 0) scale(.95 1)" d="M356 96 C348 105 338 110 324 110 C301 110 286 95 286 73 C286 50 299 34 321 34 C342 34 353 49 353 70 V75 H301 C302 89 310 97 324 97 C333 97 340 93 346 86 Z M301 64 H338 C336 53 330 47 320 47 C310 47 303 53 301 64 Z"/><path transform="translate(-4 0)" d="M368 108 V40 L383 34 V49 C388 39 396 34 405 34 C408 34 411 35 414 38 L404 48 C402 47 401 47 398 47 C388 47 383 61 383 77 V108 Z"/><path transform="translate(-9 0)" d="M430 47 C438 38 447 34 459 34 C481 34 492 46 492 65 V108 H479 L477 98 C472 106 464 110 453 110 C437 110 427 100 427 87 C427 72 441 63 462 63 C468 63 474 65 479 67 V64 C479 53 473 47 461 47 C451 47 444 52 439 58 Z M479 79 C473 76 468 75 463 75 C450 75 442 79 442 87 C442 94 447 98 455 98 C469 98 479 89 479 80 Z"/></g></svg>
+
+<!-- 1 · La semilla: el titular de la página. -->
+<section class="sc" style="--in:0;--out:7.2">
+  <img class="scene" src="img/escena-semilla.png" alt="">
+  <div class="copy">
+    <p class="audience up" style="--d:.5">Consultora internacional · Datos, ciberseguridad e IA</p>
+    <p class="pre up" style="--d:1.2">Menos hojas de cálculo.</p>
+    <p class="pre up" style="--d:2;margin-top:0">Menos riesgo.</p>
+    <h1 class="up" style="--d:3.1">Tu operación,<br>bajo control.</h1>
+  </div>
+</section>
+
+<!-- 2 · Raíces: datos. -->
+<section class="sc" style="--in:7.1;--out:12.3;--c:var(--root)">
+  <img class="scene" src="img/escena-raices.png" alt="">
+  <div class="copy">
+    <p class="tag up" style="--d:7.5">Raíces<span>Todo empieza por los datos.</span></p>
+    <h2 class="up" style="--d:7.8">Datos claros<br>para decidir</h2>
+    <div class="rule" style="--d:8.3"></div>
+    <p class="kicker up" style="--d:8.6">Primera entrega posible</p>
+    <p class="line up" style="--d:8.8">Un panel para un informe concreto, con sus fuentes conectadas y reglas de actualización acordadas.</p>
+  </div>
+</section>
+
+<!-- 3 · Corteza: ciberseguridad. -->
+<section class="sc" style="--in:12.2;--out:17.4;--c:var(--bark)">
+  <img class="scene" src="img/escena-corteza.png" alt="">
+  <div class="copy">
+    <p class="tag up" style="--d:12.6">Corteza<span>La seguridad protege lo que crece.</span></p>
+    <h2 class="up" style="--d:12.9">Protege la operación<br>de tu empresa</h2>
+    <div class="rule" style="--d:13.4"></div>
+    <p class="kicker up" style="--d:13.7">Primera entrega posible</p>
+    <p class="line up" style="--d:13.9">Una revisión de accesos y copias de seguridad de un sistema, con hallazgos y correcciones priorizadas.</p>
+  </div>
+</section>
+
+<!-- 4 · Copa: IA aplicada. -->
+<section class="sc" style="--in:17.3;--out:22.5;--c:var(--leaf)">
+  <img class="scene" src="img/escena-copa.png" alt="">
+  <div class="copy">
+    <p class="tag up" style="--d:17.7">Copa<span>La IA da fruto cuando lo demás está firme.</span></p>
+    <h2 class="up" style="--d:18">IA aplicada con<br>revisión humana</h2>
+    <div class="rule" style="--d:18.5"></div>
+    <p class="kicker up" style="--d:18.8">Primera entrega posible</p>
+    <p class="line up" style="--d:19">Un asistente para un conjunto definido de documentos y consultas, con criterios de prueba y revisión humana.</p>
+  </div>
+</section>
+
+<!-- 5 · Bosque: CDI. -->
+<section class="sc" style="--in:22.4;--out:28.1">
+  <img class="scene dim" src="img/escena-bosque.png" alt="">
+  <div class="win up" style="--d:22.7;--in:22.4;--out:28.1">
+    <div class="win-bar"><i></i><i></i><i></i><b>CDI · Despachos</b></div>
+    <img src="img/cdi.png" alt="Portada de CDI">
+  </div>
+  <div class="project">
+    <h2 class="up" style="--d:23.2">CDI</h2>
+    <p class="meta up" style="--d:23.4">Comercio exterior · Producto propio</p>
+    <p class="line up" style="--d:23.7">Reúne documentos, conversaciones y fechas límite de agentes de aduanas en un solo lugar.</p>
+  </div>
+</section>
+
+<!-- 6 · Bosque: Agroboeda. -->
+<section class="sc" style="--in:28;--out:33.6">
+  <img class="scene dim" src="img/escena-bosque.png" alt="">
+  <div class="win up" style="--d:28.3;--in:28;--out:33.6">
+    <div class="win-bar"><i></i><i></i><i></i><b>agroboeda.com</b></div>
+    <img src="img/agroboeda.png" alt="Portada de Agroboeda">
+  </div>
+  <div class="project">
+    <h2 class="up" style="--d:28.8">Agroboeda</h2>
+    <p class="meta up" style="--d:29">Sector agro · Proyecto para un cliente · En desarrollo</p>
+    <p class="line up" style="--d:29.3">Una plataforma de compraventa que conecta compradores y vendedores del sector agro.</p>
+  </div>
+</section>
+
+<!-- 7 · Cierre. -->
+<section class="sc" style="--in:33.5;--out:60">
+  <img class="scene" src="img/escena-bosque.png" alt="">
+  <div class="close">
+    <p class="big up" style="--d:34">Conversemos sobre un problema concreto.</p>
+    <p class="pre up" style="--d:34.7">Una primera conversación, sin costo.</p>
+    <p class="pill up" style="--d:35.3">yneralabs.com</p>
+    <p class="mail up" style="--d:35.7">info@yneralabs.com</p>
+  </div>
+</section>
+
+<script>
+// El exportador llama a seek(t) para fijar cada cuadro. Con ?t=12 se revisa un instante en el navegador.
+window.seek = t => document.getAnimations().forEach(a => { a.pause(); a.currentTime = t * 1000; });
+const t = new URLSearchParams(location.search).get('t');
+if (t !== null) addEventListener('load', () => seek(Number(t)));
+</script>
+</body>
+</html>

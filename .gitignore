@@ -2,3 +2,7 @@
 __pycache__/
 *.pyc
 .venv/
+
+# Salidas generadas del video (se rehacen con video/render.js)
+video/ynera.mp4
+video/musica.wav
