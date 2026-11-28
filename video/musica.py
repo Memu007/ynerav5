@@ -16,12 +16,12 @@ import sys
 import wave
 import numpy as np
 
-# Tiempos en segundos (múltiplos de un compás, 2 s, para drop, end y hit). key: semitonos desde Re menor.
+# Tiempos en segundos; deben coincidir con window.VIDEO de cada página (drop, cortes y duración). key: semitonos desde Re menor.
 PIECES = {
-    "video": dict(dur=37, drop=6, end=31, hit=33, busy=14, key=0),
-    "datos": dict(dur=24, drop=4, end=18, hit=20, busy=10, key=0),
-    "ciberseguridad": dict(dur=24, drop=4, end=18, hit=20, busy=10, key=-2),
-    "desarrollo": dict(dur=24, drop=4, end=18, hit=20, busy=10, key=2),
+    "video": dict(dur=39.5, drop=6, end=33.5, hit=35.5, busy=14, key=0),
+    "datos": dict(dur=29, drop=4, end=23.5, hit=25, busy=13, key=0),
+    "ciberseguridad": dict(dur=29, drop=4, end=23.5, hit=25, busy=13, key=-2),
+    "desarrollo": dict(dur=29, drop=4, end=23.5, hit=25, busy=12, key=2),
 }
 NAME = sys.argv[1] if len(sys.argv) > 1 else "video"
 P = PIECES[NAME]
