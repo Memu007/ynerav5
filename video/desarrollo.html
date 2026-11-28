@@ -5,7 +5,7 @@
 <title>Ynera · desarrollo a medida</title>
 <!--
   Video vertical de desarrollo a medida, 24 s. Exportar: python3 video/musica.py desarrollo && node video/render.js desarrollo
-  Estructura y reglas en base.js. CDI y Agroboeda se muestran con sus portadas reales.
+  Estructura y reglas en base.js. CDI y Agroboeda se describen con el texto de sus propias páginas.
 -->
 <link rel="stylesheet" href="base.css">
 <style>
@@ -22,8 +22,6 @@
 .app .main{position:absolute;left:230px;right:0;top:110px;bottom:0;padding:40px}
 .app .line{display:flex;justify-content:space-between;align-items:center;padding:26px 0;border-bottom:1px solid rgb(255 255 255/.1);font-size:34px}
 .app .btn{display:inline-block;margin-top:36px;padding:22px 36px;border-radius:14px;background:var(--leaf);color:var(--tinta);font-size:36px;font-weight:700}
-.phone{top:330px}
-.label{top:1480px}
 </style>
 </head>
 <body>
@@ -80,8 +78,17 @@
   <canvas class="bg" data-seq="bosque" width="1080" height="1920"></canvas>
   <div class="shade full"></div>
   <p class="kin w-md a slam" style="--d:10;top:150px">Ya lo hicimos.</p>
-  <div class="phone a rise" style="--d:10.2"><div class="screen"><img src="img/cdi-movil.png" class="a" style="--d:10.6;--sy:-560px" alt="CDI"></div></div>
-  <div class="label a rise" style="--d:10.4"><b>CDI</b><span>Producto propio · para despachantes de aduana</span></div>
+  <div class="proof" style="top:400px;--c:var(--leaf)">
+    <p class="name a slam" style="--d:10.3">CDI</p>
+    <p class="kick a rise" style="--d:10.45">Producto propio · para despachantes de aduana</p>
+    <p class="what a rise" style="--d:10.6">Del PDF de la factura al despacho.</p>
+    <div class="steps">
+      <div class="step a rise" style="--d:10.8"><i>1</i>Pegás el PDF.</div>
+      <div class="step a rise" style="--d:11.05"><i>2</i>El sistema lee.</div>
+      <div class="step a rise" style="--d:11.3"><i>3</i>Vos revisás.</div>
+      <div class="step end a pop" style="--d:11.55"><i>✓</i>TXT listo para el Kit SIM.</div>
+    </div>
+  </div>
 </section>
 
 <!-- 5 · Prueba: Agroboeda (14–17 s). -->
@@ -89,8 +96,16 @@
   <canvas class="bg" data-seq="bosque" width="1080" height="1920"></canvas>
   <div class="shade full"></div>
   <p class="kin w-md a slam" style="--d:14;top:150px">Y para el agro.</p>
-  <div class="phone a rise" style="--d:14.1"><div class="screen"><img src="img/agroboeda-movil.png" class="a" style="--d:14.4;--sy:-820px" alt="Agroboeda"></div></div>
-  <div class="label a rise" style="--d:14.3"><b>Agroboeda</b><span>Marketplace del agro · para un cliente</span></div>
+  <div class="proof" style="top:400px;--c:var(--root)">
+    <p class="name a slam" style="--d:14.2">Agroboeda</p>
+    <p class="kick a rise" style="--d:14.35">Marketplace del agro · para un cliente</p>
+    <p class="what a rise" style="--d:14.5">Comprar y vender en el agro, en un solo lugar.</p>
+    <div class="chips">
+      <span class="a pop" style="--d:14.7">Productos</span><span class="a pop" style="--d:14.85">Maquinaria</span>
+      <span class="a pop" style="--d:15">Insumos</span><span class="a pop" style="--d:15.15">Tierras</span>
+      <span class="a pop" style="--d:15.3">Servicios</span>
+    </div>
+  </div>
 </section>
 
 <!-- 6 · Después (17–18,5 s): lo seguimos operando. -->

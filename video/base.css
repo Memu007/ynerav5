@@ -5,7 +5,7 @@
   --tinta:#17131F; --tinta-2:#231D2F; --papel:#E3E5DD; --papel-2:#D3D7CB;
   --luz:#EAE8EE; --luz-2:#B9B5C4;
   --root:#FF9A1F; --bark:#C58BFF; --leaf:#7FA4FF; --ok:#5FD39A; --alerta:#FF5A5A;
-  --f:"Instrument Sans",system-ui,sans-serif; --t:"Ynera Rama","Instrument Sans",sans-serif;
+  --f:"Instrument Sans",system-ui,sans-serif; --t:"Instrument Sans",system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{width:1080px;height:1920px;overflow:hidden;background:var(--tinta);color:var(--luz);font-family:var(--f)}
@@ -31,7 +31,8 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--tinta);col
 @keyframes out{to{opacity:0;transform:scale(.85)}}
 
 /* Tipografía cinética. */
-.kin{position:absolute;left:72px;right:72px;font-family:var(--t);letter-spacing:-.02em;line-height:1}
+/* Títulos en Instrument Sans negrita: se leen mejor en celular que la tipografía fina de la web. */
+.kin{position:absolute;left:72px;right:72px;font-family:var(--t);font-weight:700;letter-spacing:-.035em;line-height:1.02}
 .kin span{display:inline-block}
 .w-xl{font-size:170px}
 .w-lg{font-size:128px}
@@ -94,15 +95,6 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--tinta);col
 .chip{display:inline-flex;align-items:center;gap:12px;margin-top:22px;font-size:32px;color:var(--luz-2);border:1px solid rgb(255 255 255/.18);border-radius:16px;padding:12px 20px}
 .human{align-self:flex-start;font-size:38px;font-weight:600;color:var(--ok);padding:12px 22px;border-radius:999px;background:rgb(95 211 154/.12)}
 
-/* 5 · Prueba: producto real en un teléfono. */
-.phone{position:absolute;left:50%;top:300px;width:700px;height:1100px;margin-left:-350px;border-radius:64px;padding:22px;
-  background:#0d0b12;box-shadow:0 0 0 2px rgb(255 255 255/.14),0 50px 140px rgb(0 0 0/.6)}
-.phone .screen{width:100%;height:100%;border-radius:44px;overflow:hidden;background:#fff}
-.phone img{display:block;width:100%;animation:scroll 2.4s cubic-bezier(.45,0,.2,1) calc(var(--d)*1s) both}
-@keyframes scroll{from{transform:translateY(0)}to{transform:translateY(var(--sy))}}
-.label{position:absolute;left:72px;right:72px;top:1450px}
-.label b{display:block;font-family:var(--t);font-weight:400;font-size:110px;letter-spacing:-.02em}
-.label span{display:block;font-size:38px;color:var(--luz-2);margin-top:8px}
 
 /* Logo y cierre. */
 .logo{position:absolute;color:var(--luz)}
@@ -126,5 +118,19 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:var(--tinta);col
 .st.hi{color:var(--alerta);background:rgb(255 90 90/.14)}
 .st.mid{color:var(--root);background:rgb(255 154 31/.14)}
 .st.lo{color:var(--luz-2);background:rgb(255 255 255/.08)}
-.big-num{font-family:var(--t);font-size:200px;line-height:1;letter-spacing:-.03em}
+.big-num{font-family:var(--t);font-weight:700;font-size:200px;line-height:1;letter-spacing:-.03em}
 .tag-line{position:absolute;left:0;right:0;text-align:center;font-size:44px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--c)}
+
+/* Prueba: qué hace cada producto, en pasos grandes. */
+.proof{position:absolute;left:72px;right:72px}
+.proof .name{font-weight:700;font-size:150px;letter-spacing:-.04em;line-height:1}
+.proof .kick{font-size:38px;font-weight:600;color:var(--c);margin-top:14px}
+.proof .what{font-size:50px;line-height:1.2;margin-top:30px;font-weight:600}
+.steps{display:flex;flex-direction:column;gap:20px;margin-top:44px}
+.step{display:flex;align-items:center;gap:28px;padding:26px 32px;border-radius:26px;font-size:48px;font-weight:600;
+  background:rgb(35 29 47/.94);border:1px solid rgb(255 255 255/.14)}
+.step i{flex:none;display:grid;place-items:center;width:74px;height:74px;border-radius:50%;font-style:normal;font-size:38px;font-weight:700;background:var(--c);color:var(--tinta)}
+.step.end{background:var(--c);color:var(--tinta);border-color:transparent}
+.step.end i{background:var(--tinta);color:var(--c)}
+.chips{display:flex;flex-wrap:wrap;gap:18px;margin-top:44px}
+.chips span{padding:22px 32px;border-radius:999px;font-size:46px;font-weight:600;background:rgb(35 29 47/.94);border:1px solid rgb(255 255 255/.14)}
