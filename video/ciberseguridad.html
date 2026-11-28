@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ynera · ciberseguridad</title>
+<!--
+  Video vertical de ciberseguridad, 24 s. Exportar: python3 video/musica.py ciberseguridad && node video/render.js ciberseguridad
+  Estructura y reglas en base.js. Las pantallas son demostraciones ilustrativas, no datos de clientes.
+-->
+<link rel="stylesheet" href="base.css">
+</head>
+<body>
+<div id="stage" style="--c:var(--bark)">
+
+<!-- 1 · Gancho (0–4 s): señales de riesgo que cualquier pyme reconoce. -->
+<section class="sc" data-in="0" data-out="4">
+  <canvas class="bg" data-seq="corteza" width="1080" height="1920"></canvas>
+  <div class="shade full"></div>
+  <div class="alert red a fly" style="--d:0;top:230px;--fx:700px;--fy:0"><em>⚠</em><div>Nuevo inicio de sesión<small>03:12 · ubicación desconocida</small></div></div>
+  <div class="alert red a fly" style="--d:.3;top:440px;--fx:-700px;--fy:0"><em>🔑</em><div>Contraseña compartida<small>"empresa2024" · la usan 6 personas</small></div></div>
+  <div class="alert red a fly" style="--d:.6;top:650px;--fx:700px;--fy:0"><em>💾</em><div>Última copia de seguridad<small>hace 41 días</small></div></div>
+  <p class="kin w-xl" style="top:960px;text-shadow:0 8px 40px rgb(0 0 0/.6)">
+    <span class="a slam" style="--d:.9">¿Y si</span>
+    <span class="a slam" style="--d:1.3">mañana</span>
+    <span class="a slam" style="--d:1.7">perdés</span>
+    <span class="a slam hl" style="--d:2.1;--c:var(--alerta)">todo?</span>
+  </p>
+  <p class="sub a rise" style="--d:2.9;top:1600px;font-size:54px;color:var(--luz)">Un acceso olvidado alcanza.</p>
+</section>
+
+<!-- 2 · Entra Ynera (4–5,5 s). -->
+<section class="sc" data-in="4" data-out="5.5">
+  <canvas class="bg" data-seq="corteza" width="1080" height="1920"></canvas>
+  <div class="shade"></div>
+  <svg class="logo a pop" style="--d:4;left:150px;top:1120px;width:780px" viewBox="-4 -4 491 118" aria-label="Ynera"><use href="#lockup"/></svg>
+  <p class="tag-line a rise" style="--d:4.5;top:1350px">Ciberseguridad</p>
+</section>
+
+<!-- 3 · Accesos (5,5–11 s): cada acceso con dueño. -->
+<section class="sc" data-in="5.5" data-out="11">
+  <canvas class="bg" data-seq="corteza" width="1080" height="1920"></canvas>
+  <div class="shade full"></div>
+  <p class="kin w-md" style="top:230px">
+    <span class="a slam" style="--d:5.5">Revisamos quién</span><br>
+    <span class="a slam hl" style="--d:6">accede a qué.</span>
+  </p>
+  <div class="card a rise" style="--d:6.4;top:540px">
+    <h4>Revisión de accesos</h4>
+    <div class="row a rise" style="--d:6.7"><div class="who">Administración<small>Acceso total</small></div><span class="st ok">Correcto</span></div>
+    <div class="row a rise flag" style="--d:7"><div class="who">Ex empleado<small>Se fue hace 8 meses</small></div>
+      <span class="swap" style="--x:8.6;width:300px;height:60px"><span class="st no">Acceso activo</span><span class="st ok">Revocado</span></span></div>
+    <div class="row a rise flag" style="--d:7.3"><div class="who">Contraseña compartida<small>Correo de ventas</small></div>
+      <span class="swap" style="--x:9;width:300px;height:60px"><span class="st no">6 personas</span><span class="st ok">Individual</span></span></div>
+    <div class="row a rise flag" style="--d:7.6"><div class="who">Proveedor externo<small>Soporte del sistema</small></div>
+      <span class="swap" style="--x:9.4;width:300px;height:60px"><span class="st no">Sin vencimiento</span><span class="st ok">Vence en 30 días</span></span></div>
+  </div>
+  <p class="kin w-md" style="top:1460px">
+    <span class="a rise" style="--d:9.8">Cada acceso,</span><br>
+    <span class="a rise hl" style="--d:10.2">con dueño.</span>
+  </p>
+</section>
+
+<!-- 4 · Copias (11–16 s): probar que se puede recuperar. -->
+<section class="sc" data-in="11" data-out="16">
+  <canvas class="bg" data-seq="corteza" width="1080" height="1920"></canvas>
+  <div class="shade full"></div>
+  <p class="kin w-md" style="top:230px">
+    <span class="a slam" style="--d:11">Probamos que puedas</span><br>
+    <span class="a slam hl" style="--d:11.5">recuperarte.</span>
+  </p>
+  <div class="card a rise" style="--d:11.9;top:540px">
+    <h4>Copia de seguridad · Base de clientes</h4>
+    <div class="row"><div class="who">Frecuencia<small>Antes: manual, cuando alguien se acordaba</small></div>
+      <span class="swap" style="--x:12.4;width:300px;height:60px"><span class="st no">Hace 41 días</span><span class="st ok">Diaria</span></span></div>
+    <div class="row" style="display:block">
+      <div class="who a rise" style="--d:12.8">Restauración de prueba<small data-count="100" data-suffix="% restaurado" data-from="13" data-to="14.6">0</small></div>
+      <div class="progress a rise" style="--d:12.8"><i style="--d:13;--len:1.6"></i></div>
+    </div>
+    <p class="human a pop" style="--d:14.7;margin-top:26px;display:inline-block">✓ Restauración verificada</p>
+  </div>
+  <p class="kin w-md" style="top:1460px">
+    <span class="a rise" style="--d:14.9">Si algo falla,</span><br>
+    <span class="a rise hl" style="--d:15.3">sabés cómo volver.</span>
+  </p>
+</section>
+
+<!-- 5 · Hallazgos (16–18,5 s): qué corregir primero. -->
+<section class="sc" data-in="16" data-out="18.5">
+  <canvas class="bg" data-seq="corteza" width="1080" height="1920"></canvas>
+  <div class="shade full"></div>
+  <p class="kin w-md" style="top:230px">
+    <span class="a slam" style="--d:16">Y qué corregir</span><br>
+    <span class="a slam hl" style="--d:16.4">primero.</span>
+  </p>
+  <div class="card a rise" style="--d:16.6;top:540px">
+    <h4>Hallazgos priorizados</h4>
+    <div class="row a rise" style="--d:16.8"><div class="who">Accesos de ex empleados</div>
+      <span class="swap" style="--x:17.7;width:230px;height:60px"><span class="st hi">Alta</span><span class="st ok">Corregido</span></span></div>
+    <div class="row a rise" style="--d:17"><div class="who">Copias sin probar</div>
+      <span class="swap" style="--x:17.95;width:230px;height:60px"><span class="st hi">Alta</span><span class="st ok">Corregido</span></span></div>
+    <div class="row a rise" style="--d:17.2"><div class="who">Contraseñas compartidas</div><span class="st mid">Media</span></div>
+    <div class="row a rise" style="--d:17.4"><div class="who">Equipos sin actualizar</div><span class="st lo">Baja</span></div>
+  </div>
+</section>
+
+<!-- 6 · Cierre (18,5–24 s). -->
+<section class="sc" data-in="18.5" data-out="99">
+  <canvas class="bg" data-seq="bosque" width="1080" height="1920"></canvas>
+  <div class="shade"></div>
+  <p class="kin w-lg" style="top:300px">
+    <span class="a slam" style="--d:18.5">Empezamos</span>
+    <span class="a slam" style="--d:19">por un</span>
+    <span class="a slam hl" style="--d:19.5">sistema.</span>
+  </p>
+  <svg class="logo a pop" style="--d:20;left:150px;top:1060px;width:780px" viewBox="-4 -4 491 118" aria-label="Ynera"><use href="#lockup"/></svg>
+  <p class="sub a rise" style="--d:20.5;top:1290px;text-align:center;color:var(--luz);font-size:48px">Primera conversación sin costo</p>
+  <p style="position:absolute;left:0;right:0;top:1400px;text-align:center"><span class="cta a pop" style="--d:21">yneralabs.com</span></p>
+</section>
+
+<div id="flash"></div>
+<div id="bar"></div>
+</div>
+<script>window.VIDEO = { duration: 24, cuts: [4, 5.5, 11, 16, 18.5, 20], drop: 4 };</script>
+<script src="base.js"></script>
+</body>
+</html>

@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ynera · datos</title>
+<!--
+  Video vertical de datos, 24 s. Exportar: python3 video/musica.py datos && node video/render.js datos
+  Estructura y reglas en base.js. Las pantallas son demostraciones ilustrativas, no datos de clientes.
+-->
+<link rel="stylesheet" href="base.css">
+<style>
+/* Fuentes que confluyen en un panel. */
+.flow{position:absolute;left:0;top:520px;width:1080px;height:860px}
+.flow path{fill:none;stroke:var(--root);stroke-width:6;stroke-linecap:round;stroke-dasharray:900;stroke-dashoffset:900;
+  animation:draw .7s ease-out calc(var(--d)*1s) forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.src{position:absolute;left:72px;width:380px;padding:30px 34px;border-radius:26px;background:rgb(35 29 47/.96);border:1px solid rgb(255 255 255/.14);font-size:40px;font-weight:600}
+.src small{display:block;font-size:28px;font-weight:400;color:var(--luz-2);margin-top:4px}
+.hub{position:absolute;right:72px;top:830px;width:340px;height:240px;border-radius:30px;background:var(--root);color:var(--tinta);
+  display:flex;flex-direction:column;justify-content:center;align-items:center;font-size:48px;font-weight:700;box-shadow:0 0 90px rgb(255 154 31/.45)}
+.hub small{font-size:28px;font-weight:500}
+.spark{width:100%;height:220px;margin-top:20px}
+.spark path{fill:none;stroke-width:8;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1400;stroke-dashoffset:1400;animation:draw 1s ease-out calc(var(--d)*1s) forwards}
+</style>
+</head>
+<body>
+<div id="stage" style="--c:var(--root)">
+
+<!-- 1 · Gancho (0–4 s): el informe armado a mano. -->
+<section class="sc" data-in="0" data-out="4">
+  <div class="sheet a fly" style="--d:0;--r:-7deg;left:30px;top:200px;--fy:-500px">
+    <header>informe_semanal_FINAL_v3.xlsx</header>
+    <table><tr><td>1</td><td>Ventas</td><td>48.210</td></tr><tr><td>2</td><td>Costos</td><td class="bad" style="--d:.6">#¡REF!</td></tr><tr><td>3</td><td>Total</td><td class="bad" style="--d:.8">31.880</td></tr></table>
+  </div>
+  <div class="sheet a fly" style="--d:.25;--r:5deg;left:250px;top:470px;--fx:600px;--fy:0">
+    <header>ventas_copia_marzo.xlsx</header>
+    <table><tr><td>1</td><td>Ventas</td><td>47.950</td></tr><tr><td>2</td><td>Costos</td><td>16.330</td></tr><tr><td>3</td><td>Total</td><td class="bad" style="--d:1">29.104</td></tr></table>
+  </div>
+  <div class="sheet a fly" style="--d:.5;--r:-3deg;left:80px;top:740px;--fx:-600px;--fy:0">
+    <header>REVISAR_no_tocar.xlsx</header>
+    <table><tr><td>1</td><td>Ventas</td><td class="bad" style="--d:1.2">¿?</td></tr><tr><td>2</td><td>Costos</td><td>16.330</td></tr><tr><td>3</td><td>Total</td><td class="bad" style="--d:1.4">#¡VALOR!</td></tr></table>
+  </div>
+  <div class="neq a pop" style="--d:1.6;right:70px;top:120px">≠</div>
+  <div class="shade full a" style="--d:2.6;animation-name:fadein;animation-duration:.3s;background:rgb(23 19 31/.55)"></div>
+  <p class="kin w-lg" style="top:1060px;text-shadow:0 8px 40px rgb(0 0 0/.6)">
+    <span class="a slam" style="--d:0">¿Cuántas horas</span>
+    <span class="a slam" style="--d:.5">perdés armando</span>
+    <span class="a slam hl" style="--d:1">el informe?</span>
+  </p>
+  <p class="sub a rise" style="--d:2.7;top:1600px;font-size:54px;color:var(--luz)">Copiar, pegar, revisar. <span class="hl" style="--c:var(--alerta)">Cada semana.</span></p>
+</section>
+
+<!-- 2 · Entra Ynera (4–5,5 s). -->
+<section class="sc" data-in="4" data-out="5.5">
+  <canvas class="bg" data-seq="raices" width="1080" height="1920"></canvas>
+  <div class="shade"></div>
+  <svg class="logo a pop" style="--d:4;left:150px;top:1120px;width:780px" viewBox="-4 -4 491 118" aria-label="Ynera"><use href="#lockup"/></svg>
+  <p class="tag-line a rise" style="--d:4.5;top:1350px">Datos</p>
+</section>
+
+<!-- 3 · Fuentes (5,5–11 s): todo llega solo a un lugar. -->
+<section class="sc" data-in="5.5" data-out="11">
+  <canvas class="bg" data-seq="raices" width="1080" height="1920"></canvas>
+  <div class="shade full"></div>
+  <p class="kin w-md" style="top:230px">
+    <span class="a slam" style="--d:5.5">Conectamos</span><br>
+    <span class="a slam hl" style="--d:6">tus fuentes.</span>
+  </p>
+  <svg class="flow" viewBox="0 0 1080 860">
+    <path style="--d:7.4" d="M452 120 C600 120 560 400 668 400"/>
+    <path style="--d:7.7" d="M452 430 C560 430 560 430 668 430"/>
+    <path style="--d:8" d="M452 740 C600 740 560 460 668 460"/>
+  </svg>
+  <div class="src a fly" style="--d:6.4;top:580px;--fx:-500px;--fy:0">Ventas<small>Sistema de facturación</small></div>
+  <div class="src a fly" style="--d:6.7;top:890px;--fx:-500px;--fy:0">Stock<small>Planilla del depósito</small></div>
+  <div class="src a fly" style="--d:7;top:1200px;--fx:-500px;--fy:0">Cobranzas<small>Banco</small></div>
+  <div class="hub a pop" style="--d:8.4">Panel<small>un solo lugar</small></div>
+  <p class="kin w-md" style="top:1500px">
+    <span class="a rise" style="--d:9.4">Sin copiar</span>
+    <span class="a rise hl" style="--d:9.8">ni pegar.</span>
+  </p>
+</section>
+
+<!-- 4 · Panel (11–16 s): las cifras al día. -->
+<section class="sc" data-in="11" data-out="16">
+  <canvas class="bg" data-seq="raices" width="1080" height="1920"></canvas>
+  <div class="shade full"></div>
+  <p class="kin w-md" style="top:230px">
+    <span class="a slam" style="--d:11">Un panel con</span><br>
+    <span class="a slam hl" style="--d:11.5">las cifras al día.</span>
+  </p>
+  <div class="card a rise" style="--d:11.9;top:500px">
+    <h4>Informe semanal</h4>
+    <div class="kpis">
+      <div class="kpi"><small>Ventas</small><b data-count="48210" data-from="12.2" data-to="13.6">0</b><i class="a rise" style="--d:13.6">▲ 12%</i></div>
+      <div class="kpi"><small>Margen</small><b data-count="34" data-suffix="%" data-from="12.4" data-to="13.6">0</b><i class="a rise" style="--d:13.7">▲ 3 pts</i></div>
+    </div>
+    <div class="bars">
+      <div style="--d:12.4;--h:38%"></div><div style="--d:12.6;--h:52%"></div><div style="--d:12.8;--h:45%"></div><div style="--d:13;--h:63%"></div>
+      <div style="--d:13.2;--h:58%"></div><div style="--d:13.4;--h:76%"></div><div style="--d:13.6;--h:92%"></div>
+    </div>
+    <p class="stamp a rise" style="--d:13.9"><b>●</b> 3 fuentes conectadas · actualizado hoy</p>
+  </div>
+  <p class="kin w-md" style="top:1440px">
+    <span class="a rise" style="--d:14.6">Cifras que</span><br>
+    <span class="a rise hl" style="--d:15">coinciden.</span>
+  </p>
+</section>
+
+<!-- 5 · Decidir (16–18,5 s): ver el problema a tiempo. -->
+<section class="sc" data-in="16" data-out="18.5">
+  <canvas class="bg" data-seq="raices" width="1080" height="1920"></canvas>
+  <div class="shade full"></div>
+  <p class="kin w-md" style="top:230px">
+    <span class="a slam" style="--d:16">Y ves los problemas</span><br>
+    <span class="a slam hl" style="--d:16.4">a tiempo.</span>
+  </p>
+  <div class="card a rise" style="--d:16.6;top:560px">
+    <h4>Alerta · Margen línea B</h4>
+    <p class="big-num" style="color:var(--alerta);margin-top:20px"><span data-count="8" data-prefix="−" data-suffix="%" data-from="16.8" data-to="17.6">0</span></p>
+    <svg class="spark" viewBox="0 0 900 220"><path style="--d:16.8;stroke:var(--alerta)" d="M10 60 L150 50 L290 70 L430 55 L570 90 L710 140 L890 190"/></svg>
+    <p class="stamp a rise" style="--d:17.6">Esta semana, no a fin de mes.</p>
+  </div>
+</section>
+
+<!-- 6 · Cierre (18,5–24 s). -->
+<section class="sc" data-in="18.5" data-out="99">
+  <canvas class="bg" data-seq="bosque" width="1080" height="1920"></canvas>
+  <div class="shade"></div>
+  <p class="kin w-lg" style="top:300px">
+    <span class="a slam" style="--d:18.5">Empezamos</span>
+    <span class="a slam" style="--d:19">por un</span>
+    <span class="a slam hl" style="--d:19.5">informe concreto.</span>
+  </p>
+  <svg class="logo a pop" style="--d:20;left:150px;top:1060px;width:780px" viewBox="-4 -4 491 118" aria-label="Ynera"><use href="#lockup"/></svg>
+  <p class="sub a rise" style="--d:20.5;top:1290px;text-align:center;color:var(--luz);font-size:48px">Primera conversación sin costo</p>
+  <p style="position:absolute;left:0;right:0;top:1400px;text-align:center"><span class="cta a pop" style="--d:21">yneralabs.com</span></p>
+</section>
+
+<div id="flash"></div>
+<div id="bar"></div>
+</div>
+<script>window.VIDEO = { duration: 24, cuts: [4, 5.5, 11, 16, 18.5, 20], drop: 4 };</script>
+<script src="base.js"></script>
+</body>
+</html>

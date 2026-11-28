@@ -1,19 +1,34 @@
-"""Genera la pista del video (video/musica.wav), sincronizada con video/video.html.
+"""Genera la pista de un video, sincronizada con su página.
+
+Uso:  python3 video/musica.py [nombre]     (nombre: video, datos, ciberseguridad, desarrollo)
+Escribe video/musica.wav para el video general y video/musica-<nombre>.wav para los demás.
 
 Se sintetiza aquí, sin samples ni grabaciones de terceros, así que no tiene derechos ajenos.
-120 pulsos por minuto (un pulso cada 0,5 s), en Re menor. Estructura:
-  0–6 s    tensión: tic de reloj, bajo sostenido y un ascenso de ruido hasta el corte.
-  6 s      golpe: entra el ritmo completo con Ynera.
-  6–31 s   ritmo: bombo en cada pulso, palmas, hi-hats, bajo y arpegio que "respiran" con el bombo.
-  31–33 s  pausa: quedan los acordes y vuelve a subir.
-  33 s     golpe final con el logo; cola hasta 37 s.
+120 pulsos por minuto (un pulso cada 0,5 s), en tono menor. Estructura, con los tiempos de PIECES:
+  0–drop     tensión: tic de reloj, pulso grave y un ascenso de ruido hasta el corte.
+  drop       golpe: entra el ritmo completo con Ynera.
+  drop–end   ritmo: bombo en cada pulso, palmas, hi-hats, bajo y arpegio que "respiran" con el bombo.
+  end–hit    pausa: quedan los acordes y vuelve a subir.
+  hit        golpe final con el logo; cola hasta dur.
 """
 from pathlib import Path
+import sys
 import wave
 import numpy as np
 
+# Tiempos en segundos (múltiplos de un compás, 2 s, para drop, end y hit). key: semitonos desde Re menor.
+PIECES = {
+    "video": dict(dur=37, drop=6, end=31, hit=33, busy=14, key=0),
+    "datos": dict(dur=24, drop=4, end=18, hit=20, busy=10, key=0),
+    "ciberseguridad": dict(dur=24, drop=4, end=18, hit=20, busy=10, key=-2),
+    "desarrollo": dict(dur=24, drop=4, end=18, hit=20, busy=10, key=2),
+}
+NAME = sys.argv[1] if len(sys.argv) > 1 else "video"
+P = PIECES[NAME]
+DROP, END, HIT, BUSY, KEY = P["drop"], P["end"], P["hit"], P["busy"], P["key"]
+
 SR = 44100
-DUR = 37.0
+DUR = float(P["dur"])
 BEAT = 0.5
 N = int(SR * DUR)
 t = np.arange(N) / SR
@@ -21,7 +36,7 @@ rng = np.random.default_rng(7)
 
 
 def hz(midi):
-    return 440 * 2 ** ((midi - 69) / 12)
+    return 440 * 2 ** ((midi + KEY - 69) / 12)
 
 
 def place(track, sound, start, gain=1.0):
@@ -107,51 +122,51 @@ PROG = [(38, (62, 65, 69)), (34, (62, 65, 70)), (41, (60, 65, 69)), (36, (60, 64
 
 drums, clapt, hats, ticks, bassl, pads, arp, fx = (np.zeros(N) for _ in range(8))
 
-# 0–6 s: tensión.
-for i in range(int(6 / (BEAT / 2))):
+# Tensión hasta el corte.
+for i in range(int(DROP / (BEAT / 2))):
     place(ticks, tick(), i * BEAT / 2, 1.0 if i % 2 == 0 else 0.6)
-for b in range(0, int(4 / BEAT), 2):  # pulso grave desde el primer segundo, a medio tiempo
+for b in range(0, int((DROP - 2) / BEAT), 2):  # pulso grave desde el primer segundo, a medio tiempo
     place(drums, kick(), b * BEAT, 0.75)
-place(bassl, np.sin(2 * np.pi * hz(38) * np.arange(int(4.0 * SR)) / SR) * 0.7, 0.0)
-place(pads, chord((50, 57, 62), 6.0) * np.linspace(0.7, 1, int(6.0 * SR)), 0.0, 1.6)
-place(fx, riser(2.0), 4.0, 0.9)
+place(bassl, np.sin(2 * np.pi * hz(38) * np.arange(int((DROP - 2) * SR)) / SR) * 0.7, 0.0)
+place(pads, chord((50, 57, 62), DROP) * np.linspace(0.7, 1, int(DROP * SR)), 0.0, 1.6)
+place(fx, riser(2.0), DROP - 2, 0.9)
 
 # Golpes.
-place(fx, impact(), 6.0, 1.0)
-place(fx, impact(), 33.0, 0.9)
-place(fx, riser(2.0), 31.0, 0.7)
+place(fx, impact(), DROP, 1.0)
+place(fx, impact(), HIT, 0.9)
+place(fx, riser(2.0), END, 0.7)
 
-# 6–31 s: ritmo.
-for b in range(int(6 / BEAT), int(31 / BEAT)):
+# Ritmo.
+for b in range(int(DROP / BEAT), int(END / BEAT)):
     s = b * BEAT
     place(drums, kick(), s)
     place(hats, hat(), s + BEAT / 2, 1.0)
     if b % 2 == 1:
         place(clapt, clap(), s)
-    if s >= 14:  # más movimiento desde la sección de seguridad
+    if s >= BUSY:  # más movimiento en la segunda mitad
         place(hats, hat(0.03), s + BEAT / 4, 0.45)
         place(hats, hat(0.03), s + 3 * BEAT / 4, 0.45)
 
 bar = 4 * BEAT
-for k in range(int(6 / bar), int(37 / bar) + 1):
+for k in range(int(DROP / bar), int(DUR / bar) + 1):
     s = k * bar
     root, notes = PROG[k % 4]
-    if s < 31:
+    if s < END:
         for e in range(8):  # bajo en corcheas, con salto de octava
             place(bassl, bass(root + (12 if e % 4 == 3 else 0), BEAT / 2), s + e * BEAT / 2)
-        if s >= 8:
+        if s >= DROP + 2:
             order = (0, 1, 2, 1, 0, 2, 1, 2)
             for e, idx in enumerate(order):
                 place(arp, pluck(notes[idx] + 12), s + e * BEAT / 2, 0.8 if e % 2 == 0 else 0.55)
-    if s < 33:
+    if s < HIT:
         place(pads, chord(notes, bar), s, 1.0)
-place(pads, chord((62, 65, 69, 74), 4.0), 33.0, 2.6)  # acorde final sostenido bajo el logo
-place(bassl, bass(38, 4.0), 33.0, 1.2)
+place(pads, chord((62, 65, 69, 74), DUR - HIT), HIT, 2.6)  # acorde final sostenido bajo el logo
+place(bassl, bass(38, DUR - HIT), HIT, 1.2)
 
 # "Respiración": acordes y bajo bajan con cada bombo durante el ritmo.
 pump = np.ones(N)
-groove = (t >= 6) & (t < 31)
-pump[groove] = 1 - 0.55 * np.exp(-((t[groove] - 6) % BEAT) / 0.09)
+groove = (t >= DROP) & (t < END)
+pump[groove] = 1 - 0.55 * np.exp(-((t[groove] - DROP) % BEAT) / 0.09)
 
 # Eco del arpegio.
 d = int(BEAT * 0.75 * SR)
@@ -167,7 +182,7 @@ mix *= (np.minimum(t / 0.05, 1) * np.minimum((DUR - t) / 2.5, 1))[:, None]
 mix = np.tanh(mix * 1.8) / np.tanh(1.8)
 mix *= 0.89 / np.abs(mix).max()
 
-out = Path(__file__).with_name("musica.wav")
+out = Path(__file__).with_name("musica.wav" if NAME == "video" else f"musica-{NAME}.wav")
 with wave.open(str(out), "wb") as f:
     f.setnchannels(2)
     f.setsampwidth(2)
