@@ -22,5 +22,10 @@
 
 ## Páginas
 
-- [Español](index.html)
-- [English](en.html)
+- [Español](https://www.yneralabs.com/)
+- [English](https://www.yneralabs.com/en.html)
+
+## Contacto
+
+- Correo: info@yneralabs.com
+- Web: https://www.yneralabs.com/
