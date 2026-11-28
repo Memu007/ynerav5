@@ -45,13 +45,16 @@ const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/cs
     if (window.__lenis) window.__lenis.scrollTo(y, { immediate: true, force: true });
   }, [selector, fraction]);
 
+  const frame = (name, i) => path.join(out, `${name}-${String(i).padStart(3, '0')}.jpg`);
   for (const [name, [selector, from, to]] of Object.entries(TAKES)) {
+    // Una toma completa no se vuelve a grabar; para rehacerla, borrar sus cuadros.
+    if (fs.existsSync(frame(name, FRAMES - 1))) { console.log('ya grabado', name); continue; }
     await scrollTo(selector, from);
     await page.waitForTimeout(3000); // deja asentar la cámara antes de grabar
     for (let i = 0; i < FRAMES; i++) {
       await scrollTo(selector, from + (to - from) * (i / (FRAMES - 1)));
       await page.waitForTimeout(110);
-      await page.screenshot({ path: path.join(out, `${name}-${String(i).padStart(3, '0')}.jpg`), type: 'jpeg', quality: 90 });
+      await page.screenshot({ path: frame(name, i), type: 'jpeg', quality: 90 });
     }
     console.log('grabado', name);
   }
