@@ -1,20 +1,22 @@
-// Exporta video/video.html a video/ynera.mp4 (1080×1920, 30 cuadros por segundo, 38 s).
+// Exporta video/video.html a video/ynera.mp4 (1080×1920, 30 cuadros por segundo, 37 s).
 // Uso, desde la raíz del repositorio:
-//   python3 video/musica.py && node video/render.js
+//   node video/escena.js      (una vez: graba la escena 3D del sitio en video/escena/)
+//   python3 video/musica.py
+//   node video/render.js
 // Requiere Playwright con Chromium y ffmpeg instalados.
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
 const path = require('path');
 
 const FPS = 30;
-const SECONDS = 38;
+const SECONDS = 37;
 const dir = __dirname;
 
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   await page.goto('file://' + path.join(dir, 'video.html'));
-  await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => window.ready);
   await Promise.all((await page.$$('img')).map(img => img.evaluate(el => el.decode())));
 
   const ffmpeg = spawn('ffmpeg', [
