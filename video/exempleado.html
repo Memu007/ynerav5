@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ynera · el ex empleado</title>
+<!--
+  TikTok de 45 s: "El empleado que se fue todavía puede entrar". Guion en guion-exempleado.txt, guía en BROTE.md.
+  Exportar: python3 video/boca.py video/voz-exempleado.mp3 video/exempleado-boca.js
+            python3 video/musica.py exempleado && node video/render.js exempleado
+  Las personas y pantallas son ilustrativas, no datos de clientes.
+  Los tiempos son segundos del video: los de Whisper sobre la voz + 0,6 s (VIDEO.voice.at).
+-->
+<link rel="stylesheet" href="base.css">
+<style>
+/* Zonas fijas: subtítulo arriba (220–540), contenido en el medio (600–1130), Brote abajo.
+   Debajo de 1520 y a la derecha tapan los botones de TikTok. */
+#sub{position:absolute;left:60px;right:60px;top:220px;z-index:20}
+#sub p{position:absolute;inset:0 0 auto;text-align:center;font-weight:700;font-size:108px;letter-spacing:-.035em;line-height:1;
+  text-shadow:0 8px 40px rgb(0 0 0/.7)}
+#sub span{display:inline-block}
+#brote{position:absolute;overflow:visible;z-index:10}
+.card{top:600px}
+.row{padding:26px 0}
+.alert{z-index:5}
+.sello{font-size:40px;font-weight:700;letter-spacing:.08em;color:var(--alerta);border:5px solid var(--alerta);border-radius:14px;padding:6px 18px;rotate:-8deg}
+.cuenta{margin-top:26px;font-size:52px;font-weight:600}
+.cuenta b{color:var(--alerta)}
+.who small.a{display:block}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 · Gancho (0–5,6 s): el aviso de que entró alguien que ya no trabaja ahí. -->
+<section class="sc" data-in="0" data-out="5.6">
+  <canvas class="bg" data-seq="corteza" width="1080" height="1920"></canvas>
+  <div class="shade full"></div>
+  <div class="alert red a fly" style="--d:3.6;top:640px;--fx:800px;--fy:0"><em>🔓</em><div>Inicio de sesión correcto<small>m.gomez · dejó la empresa hace 6 meses</small></div></div>
+</section>
+
+<!-- 2 · Presentación (5,6–12,5 s): alguien se va y nadie le saca los accesos. -->
+<section class="sc" data-in="5.6" data-out="12.5">
+  <canvas class="bg" data-seq="semilla" width="1080" height="1920"></canvas>
+  <div class="shade full"></div>
+  <div class="card a rise" style="--d:9.58">
+    <h4>Empleado</h4>
+    <div class="row"><div class="who">Martín Gómez<small>Ventas</small></div><span class="sello a slam" style="--d:10.1">SE FUE</span></div>
+    <p class="cuenta a pop" style="--d:11.68"><b>3</b> accesos siguen activos</p>
+  </div>
+</section>
+
+<!-- 3 · Qué le queda abierto (12,5–19,9 s). -->
+<section class="sc" data-in="12.5" data-out="19.9">
+  <canvas class="bg" data-seq="corteza" width="1080" height="1920"></canvas>
+  <div class="shade full"></div>
+  <div class="card">
+    <h4>Accesos de m.gomez</h4>
+    <div class="row a rise" style="--d:12.74"><div class="who">Mail<small>m.gomez@tuempresa.com</small></div><span class="st no a pop" style="--d:13.74">Activo</span></div>
+    <div class="row a rise" style="--d:14.7"><div class="who">Contraseña del sistema<small>sin cambiar desde que entró</small></div><span class="st no a pop" style="--d:16.32">La misma</span></div>
+    <div class="row a rise" style="--d:17.8"><div class="who">Carpeta compartida<small>Clientes y precios</small></div><span class="st no a pop" style="--d:19.06">Abierta</span></div>
+  </div>
+</section>
+
+<!-- 4 · No hace falta mala intención (19,9–25,7 s): le roban la contraseña a él. -->
+<section class="sc" data-in="19.9" data-out="25.7">
+  <canvas class="bg" data-seq="raices" width="1080" height="1920"></canvas>
+  <div class="shade full"></div>
+  <div class="card a rise" style="--d:20.46">
+    <h4>Ex empleado</h4>
+    <div class="row"><div class="who">Martín Gómez<small>se fue bien, sin problemas</small></div><span class="st ok">De confianza</span></div>
+  </div>
+  <div class="alert red a fly" style="--d:23.58;top:820px;--fx:800px;--fy:0"><em>🔑</em><div>Contraseña filtrada<small>m.gomez · apareció en una lista robada</small></div></div>
+  <div class="alert red a fly" style="--d:24.1;top:990px;--fx:-800px;--fy:0"><em>🌎</em><div>Inicio de sesión desde otro país<small>m.gomez · 03:12</small></div></div>
+</section>
+
+<!-- 5 · La prueba que puede hacer cualquiera (25,7–33,9 s). -->
+<section class="sc" data-in="25.7" data-out="33.9" style="--c:var(--ok)">
+  <canvas class="bg" data-seq="copa" width="1080" height="1920"></canvas>
+  <div class="shade full"></div>
+  <div class="proof" style="top:600px">
+    <span class="pill a pop" style="--d:26.48">Hacé esta prueba</span>
+    <div class="steps" style="margin-top:30px">
+      <div class="step a rise" style="--d:27.37"><i>1</i>Quién se fue este año</div>
+      <div class="step a rise" style="--d:28.88"><i>2</i>¿Todavía tiene usuario?</div>
+    </div>
+    <div class="chips" style="margin-top:30px">
+      <span class="a pop" style="--d:31.26">Mail</span>
+      <span class="a pop" style="--d:32.04">Carpetas</span>
+      <span class="a pop" style="--d:33.08">Sistemas</span>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · El servicio (33,9–39,6 s): revisión de accesos de un sistema, con prioridades. -->
+<section class="sc" data-in="33.9" data-out="39.6">
+  <canvas class="bg" data-seq="corteza" width="1080" height="1920"></canvas>
+  <div class="shade full"></div>
+  <div class="card a pop" style="--d:34.5">
+    <h4>Revisión de accesos · Ynera</h4>
+    <div class="row a rise" style="--d:35.62"><div class="who">m.gomez en el mail<small class="a pop" style="--d:37.7">Cerrar primero</small></div>
+      <span class="swap" style="--x:38.4"><span class="st no">Activo</span><span class="st ok">Cerrado</span></span></div>
+    <div class="row a rise" style="--d:36.02"><div class="who">Carpeta Clientes<small class="a pop" style="--d:37.9">Después</small></div>
+      <span class="swap" style="--x:38.6"><span class="st no">Abierta</span><span class="st ok">Solo ventas</span></span></div>
+    <div class="row a rise" style="--d:36.36"><div class="who">Contraseña del sistema<small class="a pop" style="--d:38.1">Después</small></div>
+      <span class="swap" style="--x:38.8"><span class="st no">La misma</span><span class="st ok">Cambiada</span></span></div>
+  </div>
+</section>
+
+<!-- 7 · Cierre (39,6–45 s). -->
+<section class="sc" data-in="39.6" data-out="99">
+  <canvas class="bg" data-seq="bosque" width="1080" height="1920"></canvas>
+  <div class="shade full"></div>
+  <svg class="logo a pop" style="--d:39.7;left:190px;top:620px;width:700px" viewBox="-4 -4 491 118" aria-label="Ynera"><use href="#lockup"/></svg>
+  <p style="position:absolute;left:0;right:0;top:860px;text-align:center">
+    <span class="pill a pop" style="--d:41.06;--c:var(--ok);font-size:44px">Primera charla gratis</span>
+  </p>
+  <p style="position:absolute;left:0;right:0;top:980px;text-align:center"><span class="cta a rise" style="--d:40.2">yneralabs.com</span></p>
+</section>
+
+<div id="sub"></div>
+<svg id="brote" aria-label="Brote"></svg>
+<div id="flash"></div>
+<div id="bar"></div>
+</div>
+
+<script>window.VIDEO = { duration: 45, cuts: [5.6, 12.5, 19.9, 25.7, 33.9, 39.6], drop: 6, voice: { src: 'voz-exempleado.mp3', at: 0.6 } };</script>
+<script src="base.js"></script>
+<script src="brote.js"></script>
+<script src="exempleado-boca.js"></script>
+<script>
+const ROJO = 'var(--alerta)', VERDE = 'var(--ok)', NARANJA = 'var(--root)';
+
+// [texto, segundo de cada palabra, color de las *palabras* resaltadas]. 0: ya está en el primer cuadro.
+const FRASES = [
+  ['El empleado que se fue hace *6* *meses*', 0, ROJO],
+  ['todavía puede entrar', [2.98, 3.66, 4.08]],
+  ['a *tu* *sistema*', [4.42, 4.56, 4.66], ROJO],
+  ['Soy *Brote*, de *Ynera*', [5.68, 5.98, 6.66, 6.78], VERDE],
+  ['Pasa más de lo que pensás', [7.74, 8.16, 8.38, 8.5, 8.58, 8.68]],
+  ['Alguien se va', [9.58, 9.94, 10.1]],
+  ['y nadie le saca', [10.26, 10.64, 11.02, 11.22]],
+  ['los *accesos*', [11.54, 11.68], NARANJA],
+  ['El mail sigue *activo*', [12.74, 12.94, 13.24, 13.74], ROJO],
+  ['La contraseña del sistema', [14.7, 14.8, 15.32, 15.46]],
+  ['es la *misma* de siempre', [15.84, 16.18, 16.32, 16.66, 16.86], ROJO],
+  ['La carpeta compartida,', [17.8, 17.98, 18.42]],
+  ['*abierta*', [19.06], ROJO],
+  ['No hace falta', [20.46, 20.8, 20.96]],
+  ['que sea mala persona', [21.3, 21.48, 21.64, 21.9]],
+  ['Basta con que le *roben*', [22.8, 23.12, 23.32, 23.44, 23.58], ROJO],
+  ['la *contraseña* a él', [23.96, 24.1, 24.7, 24.9], ROJO],
+  ['Hacé esta *prueba*', [25.9, 26.24, 26.48], VERDE],
+  ['Listá quién se fue este año', [27.37, 27.66, 28.0, 28.2, 28.4, 28.62]],
+  ['y fijate si todavía', [28.88, 29.28, 29.68, 29.84]],
+  ['tiene *usuario*', [30.22, 30.58], NARANJA],
+  ['en el mail,', [31.02, 31.16, 31.26]],
+  ['en las carpetas', [31.82, 31.94, 32.04]],
+  ['y en tus sistemas', [32.62, 32.86, 32.96, 33.08]],
+  ['En *Ynera* revisamos', [34.3, 34.5, 35.18], VERDE],
+  ['quién tiene acceso', [35.62, 36.02, 36.36]],
+  ['a tu sistema', [36.64, 36.82, 36.9]],
+  ['y te decimos', [37.24, 37.6, 37.7]],
+  ['qué cerrar *primero*', [38.12, 38.4, 38.8], VERDE],
+  ['La primera charla', [39.8, 39.94, 40.26]],
+  ['es *gratis*', [40.72, 41.06], VERDE],
+];
+
+const mover = brote({
+  voz: window.VIDEO.voice.at,
+  // [segundo, centro x, centro y, ancho]: grande en el gancho, a la esquina en la pausa antes de "Pasa", al centro en el cierre.
+  lugar: [[-1, 540, 1250, 620], [7.2, 230, 1375, 340], [39.6, 540, 1370, 440]],
+  poses: [[-1, 'normal'], [2.98, 'alerta'], [5.68, 'saluda'], [7.74, 'duda'], [9.58, 'normal'], [12.74, 'senala'],
+          [20.46, 'normal'], [21.64, 'duda'], [23.58, 'alerta'], [25.9, 'senala'], [33.9, 'normal'], [35.18, 'senala'],
+          [39.6, 'contento']],
+  golpes: [0.6, 2.98, 5.98, 10.1, 13.74, 16.32, 19.06, 23.58, 26.48, 31.26, 32.04, 33.08, 34.5, 38.4, 41.06],
+  parpadeos: [1.8, 4.9, 8.9, 12.2, 15.0, 18.5, 22.2, 27.0, 30.0, 34.0, 37.0, 43.0],
+});
+const subs = subtitulos(FRASES);
+// El ritmo ya sacude la cámara en VIDEO.drop; estos son los otros momentos fuertes.
+const punch = camara([2.98, 10.1, 13.74, 16.32, 19.06, 23.58, 26.48, 38.4, 41.06]);
+
+const seekBase = window.seek;
+window.seek = t => { seekBase(t); mover(t); subs(t); punch(t); };
+window.ready.then(() => window.seek(Number(new URLSearchParams(location.search).get('t') || 0)));
+</script>
+</body>
+</html>

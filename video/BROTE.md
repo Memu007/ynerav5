@@ -27,19 +27,28 @@ GEMINI_API_KEY=... python3 video/voz.py guion.txt voz.mp3 [modelo]
 - **Lectura de instrucciones:** si el prompt no dice "Read aloud ONLY the transcript…", Gemini lee el estilo en voz alta. Tampoco conviene alargar el estilo, porque con prompts largos vuelve a pasar.
 - **Verificación:** transcribir el audio con Whisper y comparar con el guion. Así se detectan palabras cambiadas, por ejemplo "la ella" en vez de "la AI".
 
-### Cómo hacer que Brote hable
+### Cómo armar un video nuevo
 
-`brote.html` es una prueba de 10 s con todo armado: voz, boca, poses, subtítulo palabra por palabra y el mail de ejemplo.
+`exempleado.html` es el modelo: copiarlo y cambiar los datos de arriba del script.
 
 ```bash
-python3 video/boca.py video/voz-referencia.mp3 video/brote-boca.js
-node video/render.js brote
+GEMINI_API_KEY=... python3 video/voz.py video/guion-X.txt video/voz-X.mp3
+python3 video/boca.py video/voz-X.mp3 video/X-boca.js
+python3 video/musica.py X        # antes, sumar X a PIECES con sus tiempos
+node video/render.js X           # escribe video/ynera-X.mp4, unos 3 min
 ```
 
-- `boca.py` mide el volumen de la voz en cada cuadro y escribe cuánto abre la boca (`brote-boca.js`, se rehace, no va al repo).
-- La página pide su voz con `VIDEO.voice = { src, at }`; `render.js` la mezcla a partir del segundo `at` y, si hay música, la baja al 30%.
-- Los tiempos de cada palabra del subtítulo salen de Whisper (`word_timestamps=True`) sobre el mismo audio.
-- Brote se achica a la esquina en una pausa de la voz y sin subtítulo, porque en el camino lo tapa.
+- **`brote.js`** tiene todo lo que se mueve; la página solo describe el guion con datos:
+  - `lugar`: dónde está Brote y de qué tamaño. Viaja 0,4 s hacia cada lugar nuevo.
+  - `poses`: normal, saluda, senala, contento, alerta, duda.
+  - `golpes`: salta y se aplasta en los momentos fuertes (cuando entra algo en pantalla).
+  - `parpadeos`: segundos fijos, para que el render salga siempre igual.
+  - `subtitulos(FRASES)`: cada palabra entra de golpe en su tiempo. `*palabra*` se resalta. La primera frase está quieta desde el cuadro 0 porque es la miniatura.
+  - `camara(GOLPES)`: el cuadro se acerca un instante en los golpes más fuertes.
+- **Tiempos:** salen de Whisper (`word_timestamps=True`) sobre la voz final. Si se rehace la voz, se rehacen los tiempos.
+- **Boca:** `boca.py` mide el volumen por cuadro (`X-boca.js`, se rehace, no va al repo).
+- **Sonido:** `render.js` mezcla la voz desde `VIDEO.voice.at` y baja la música al 30%.
+- **Zona segura de TikTok:** nada importante debajo de y = 1520 ni pegado al borde derecho. Brote, en la esquina, no puede tapar tarjetas ni subtítulos: revisar cuadros sueltos antes del render completo.
 
 ### Lo que se sabe de voces que retienen
 
@@ -54,7 +63,7 @@ La prueba real es publicar y comparar retención.
 
 ## Propuesta: falta aprobar
 
-### Cómo se mueve Brote
+### Cómo se mueve Brote (hecho en `brote.js`)
 
 La idea es usar pocos movimientos y que se vean bien. Todo es SVG, con las poses que ya están en `mascota.html`. `seek(t)` de `base.js` lo deja en cada cuadro, igual que el resto del video.
 
@@ -72,11 +81,27 @@ La idea es usar pocos movimientos y que se vean bien. Todo es SVG, con las poses
 - **Dónde va:**
   - En el gancho, grande y centrado.
   - En el resto, abajo a un costado, a unos 380 px de ancho, para dejar el centro al contenido.
-- **Sonido:** `render.js` hoy mezcla solo la música. Hay que sumarle la voz y bajar la música mientras Brote habla.
 
-### Primer video: "La factura que no tenés que pagar" (~45 s, ~100 palabras)
+### Primer video: "El ex empleado que todavía entra" (45 s)
 
-**Descartado:** la estafa por mail no lleva a ningún servicio de Ynera. Queda como ejemplo de estructura (gancho, 3 señales, qué hacer).
+Lleva a la revisión de accesos de Ynera. Archivos: `guion-exempleado.txt`, `voz-exempleado.mp3`, `exempleado.html`.
+
+| Tiempo | Brote | Pantalla | Dice |
+|---|---|---|---|
+| 0–5,6 s | Grande, alerta | Aviso "Inicio de sesión correcto" | "El empleado que se fue hace seis meses todavía puede entrar a tu sistema." |
+| 5,6–12,5 s | Saluda, pasa a la esquina | Ficha de Martín Gómez, sello "SE FUE", "3 accesos siguen activos" | "Soy Brote, de Inera. Pasa más de lo que pensás…" |
+| 12,5–19,9 s | Señala | Mail, contraseña y carpeta, cada uno en rojo | "El mail sigue activo. La contraseña… La carpeta compartida, abierta." |
+| 19,9–25,7 s | Duda, alerta | "De confianza" y dos alertas rojas | "No hace falta que sea mala persona. Basta con que le roben la contraseña a él." |
+| 25,7–33,9 s | Señala | "Hacé esta prueba", 2 pasos, mail / carpetas / sistemas | "Listá quién se fue este año…" |
+| 33,9–39,6 s | Señala | "Revisión de accesos · Ynera", todo pasa a verde | "En Inera revisamos quién tiene acceso a tu sistema y te decimos qué cerrar primero." |
+| 39,6–45 s | Contento, centro | Logo, "Primera charla gratis", yneralabs.com | "La primera charla es gratis." |
+
+- **"tu sistema", en singular:** la oferta cubre un sistema; prometer "todos tus accesos" sería de más.
+- **Nombres y pantallas inventados:** Martín Gómez y las alertas son de ejemplo.
+
+### Descartado: "La factura que no tenés que pagar" (~45 s, ~100 palabras)
+
+La estafa por mail no lleva a ningún servicio de Ynera. Queda como ejemplo de estructura (gancho, 3 señales, qué hacer).
 
 Este es el formato "Alerta de la semana": una estafa o riesgo concreto y cómo darse cuenta. El otro formato semanal queda por definir.
 

@@ -1,6 +1,6 @@
 """Genera la pista de un video, sincronizada con su página.
 
-Uso:  python3 video/musica.py [nombre]     (nombre: video, datos, ciberseguridad, desarrollo)
+Uso:  python3 video/musica.py [nombre]     (nombre: una clave de PIECES)
 Escribe video/musica.wav para el video general y video/musica-<nombre>.wav para los demás.
 
 Se sintetiza aquí, sin samples ni grabaciones de terceros, así que no tiene derechos ajenos.
@@ -22,6 +22,7 @@ PIECES = {
     "datos": dict(dur=29, drop=4, end=23.5, hit=25, busy=13, key=0),
     "ciberseguridad": dict(dur=29, drop=4, end=23.5, hit=25, busy=13, key=-2),
     "desarrollo": dict(dur=29, drop=4, end=23.5, hit=25, busy=12, key=2),
+    "exempleado": dict(dur=45, drop=6, end=39.5, hit=41, busy=20, key=-2),
 }
 NAME = sys.argv[1] if len(sys.argv) > 1 else "video"
 P = PIECES[NAME]
