@@ -50,7 +50,7 @@ node video/render.js X           # escribe video/ynera-X.mp4, unos 3 min
 - **Sonido:** `render.js` mezcla la voz desde `VIDEO.voice.at` y baja la música al 30%.
 - **Estilo de movimiento (decidido):** Brote no se queda quieto en una esquina.
   - En el gancho y en el cierre va grande y al centro.
-  - En el resto, las tarjetas van angostas a la derecha (clase `angosta`, `left: 330px`) y Brote vive en la columna de la izquierda (x 170, 240 px de ancho). Salta a la altura de lo que se está nombrando y lo señala.
+  - En el resto, las tarjetas van angostas a la derecha (clase `angosta`, `left: 330px`) y Brote vive en la columna de la izquierda (x 170, 280 px de ancho). Salta a la altura de lo que se está nombrando y lo señala.
   - En cada corte de escena sale por la derecha unos 0,4 s antes y entra por la izquierda en el corte (un lugar con duración 0 fuera de cuadro, en x −200, y el siguiente en la columna).
 - **Zona segura de TikTok:** nada importante debajo de y = 1520 ni pegado al borde derecho. Brote, en la esquina, no puede tapar tarjetas ni subtítulos: revisar cuadros sueltos antes del render completo.
 

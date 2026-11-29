@@ -173,20 +173,20 @@ const FRASES = [
 const mover = brote({
   voz: window.VIDEO.voice.at,
   // [segundo, centro x, centro y, ancho, duración]. En las escenas 2 a 6 vive en la columna de la izquierda
-  // (x 170) y salta a la altura de lo que se nombra. Antes de cada corte se va por la derecha y entra por la izquierda.
+  // (x 170, 280 px) y salta a la altura de lo que se nombra. Antes de cada corte se va por la derecha y entra por la izquierda.
   lugar: [
     [-1, 540, 1250, 620],                                                // gancho: grande y al centro
     [7.2, 540, 1250, 480],                                               // "Soy Brote": todavía no hay tarjeta
-    [9.2, 170, 790, 240], [11.3, 170, 950, 240],                         // la ficha y "3 accesos"
-    [12.1, 1300, 950, 240], [12.5, -200, 790, 240, 0], [12.55, 170, 790, 240], // corte: sale y entra
-    [14.4, 170, 975, 240], [17.5, 170, 1160, 240],                       // mail, contraseña, carpeta
-    [19.5, 1300, 1160, 240], [19.9, -200, 800, 240, 0], [19.95, 170, 810, 240],
-    [23.2, 170, 1110, 240],                                              // baja a las alertas
-    [25.3, 1300, 1110, 240], [25.7, -200, 650, 240, 0], [25.75, 170, 650, 240],
-    [27.1, 170, 780, 240], [28.6, 170, 925, 240], [30.9, 170, 1060, 240], // pasos y chips
-    [33.5, 1300, 1060, 240], [33.9, -200, 830, 240, 0], [33.95, 170, 830, 240],
-    [36.2, 170, 975, 240], [37.6, 170, 1115, 240],                       // baja por la lista mientras se ordena
-    [39.2, 1300, 1115, 240], [39.6, -200, 1370, 440, 0], [39.65, 540, 1370, 440], // cierre al centro
+    [9.2, 170, 790, 280], [11.3, 170, 950, 280],                         // la ficha y "3 accesos"
+    [12.1, 1300, 950, 280], [12.5, -200, 790, 280, 0], [12.55, 170, 790, 280], // corte: sale y entra
+    [14.4, 170, 975, 280], [17.5, 170, 1160, 280],                       // mail, contraseña, carpeta
+    [19.5, 1300, 1160, 280], [19.9, -200, 800, 280, 0], [19.95, 170, 810, 280],
+    [23.2, 170, 1110, 280],                                              // baja a las alertas
+    [25.3, 1300, 1110, 280], [25.7, -200, 670, 280, 0], [25.75, 170, 670, 280],
+    [27.1, 170, 780, 280], [28.6, 170, 925, 280], [30.9, 170, 1060, 280], // pasos y chips
+    [33.5, 1300, 1060, 280], [33.9, -200, 830, 280, 0], [33.95, 170, 830, 280],
+    [36.2, 170, 975, 280], [37.6, 170, 1115, 280],                       // baja por la lista mientras se ordena
+    [39.2, 1300, 1115, 280], [39.6, -200, 1370, 440, 0], [39.65, 540, 1370, 440], // cierre al centro
   ],
   poses: [[-1, 'normal'], [2.98, 'alerta'], [5.68, 'saluda'], [7.74, 'duda'], [9.58, 'senala'],
           [20.46, 'normal'], [21.64, 'duda'], [23.58, 'alerta'], [24.1, 'senala'],
