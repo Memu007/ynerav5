@@ -26,6 +26,11 @@
 .cuenta{margin-top:26px;font-size:52px;font-weight:600}
 .cuenta b{color:var(--alerta)}
 .who small.a{display:block}
+/* Escenas 2 a 6: el contenido va a la derecha y deja a la izquierda una columna para Brote. */
+.angosta .card,.angosta .alert,.angosta .proof{left:330px}
+.angosta .row{font-size:40px}
+.angosta .step{font-size:40px}
+.angosta .chips span{font-size:38px;padding:18px 26px}
 </style>
 </head>
 <body>
@@ -39,7 +44,7 @@
 </section>
 
 <!-- 2 · Presentación (5,6–12,5 s): alguien se va y nadie le saca los accesos. -->
-<section class="sc" data-in="5.6" data-out="12.5">
+<section class="sc angosta" data-in="5.6" data-out="12.5">
   <canvas class="bg" data-seq="semilla" width="1080" height="1920"></canvas>
   <div class="shade full"></div>
   <div class="card a rise" style="--d:9.58">
@@ -50,7 +55,7 @@
 </section>
 
 <!-- 3 · Qué le queda abierto (12,5–19,9 s). -->
-<section class="sc" data-in="12.5" data-out="19.9">
+<section class="sc angosta" data-in="12.5" data-out="19.9">
   <canvas class="bg" data-seq="corteza" width="1080" height="1920"></canvas>
   <div class="shade full"></div>
   <div class="card">
@@ -62,7 +67,7 @@
 </section>
 
 <!-- 4 · No hace falta mala intención (19,9–25,7 s): le roban la contraseña a él. -->
-<section class="sc" data-in="19.9" data-out="25.7">
+<section class="sc angosta" data-in="19.9" data-out="25.7">
   <canvas class="bg" data-seq="raices" width="1080" height="1920"></canvas>
   <div class="shade full"></div>
   <div class="card a rise" style="--d:20.46">
@@ -74,7 +79,7 @@
 </section>
 
 <!-- 5 · La prueba que puede hacer cualquiera (25,7–33,9 s). -->
-<section class="sc" data-in="25.7" data-out="33.9" style="--c:var(--ok)">
+<section class="sc angosta" data-in="25.7" data-out="33.9" style="--c:var(--ok)">
   <canvas class="bg" data-seq="copa" width="1080" height="1920"></canvas>
   <div class="shade full"></div>
   <div class="proof" style="top:600px">
@@ -92,7 +97,7 @@
 </section>
 
 <!-- 6 · El servicio (33,9–39,6 s): revisión de accesos de un sistema, con prioridades. -->
-<section class="sc" data-in="33.9" data-out="39.6">
+<section class="sc angosta" data-in="33.9" data-out="39.6">
   <canvas class="bg" data-seq="corteza" width="1080" height="1920"></canvas>
   <div class="shade full"></div>
   <div class="card a pop" style="--d:34.5">
@@ -167,22 +172,25 @@ const FRASES = [
 
 const mover = brote({
   voz: window.VIDEO.voice.at,
-  // [segundo, centro x, centro y, ancho]. Salta hacia lo que se nombra y lo señala, siempre en la franja
-  // libre de abajo (y 1190–1520) para no tapar tarjetas ni subtítulos.
+  // [segundo, centro x, centro y, ancho, duración]. En las escenas 2 a 6 vive en la columna de la izquierda
+  // (x 170) y salta a la altura de lo que se nombra. Antes de cada corte se va por la derecha y entra por la izquierda.
   lugar: [
-    [-1, 540, 1250, 620],                         // gancho: grande y al centro
-    [7.2, 540, 1200, 460], [9.2, 272, 1200, 320],  // se achica; salta a señalar la ficha
-    [12.55, 372, 1360, 300],                      // la lista de accesos
-    [20.2, 700, 1330, 320],                       // a la derecha; las alertas entran a su izquierda
-    [25.8, 300, 1310, 300],                       // "Hacé esta prueba"
-    [30.9, 254, 1310, 300], [31.7, 482, 1310, 300], [32.7, 764, 1310, 300], // debajo de cada chip
-    [33.95, 540, 1360, 300], [35, 372, 1360, 300], // presenta la revisión
-    [38.1, 620, 1360, 300],                       // festeja cuando todo pasa a verde
-    [39.6, 540, 1370, 440],                       // cierre al centro
+    [-1, 540, 1250, 620],                                                // gancho: grande y al centro
+    [7.2, 540, 1250, 480],                                               // "Soy Brote": todavía no hay tarjeta
+    [9.2, 170, 790, 240], [11.3, 170, 950, 240],                         // la ficha y "3 accesos"
+    [12.1, 1300, 950, 240], [12.5, -200, 790, 240, 0], [12.55, 170, 790, 240], // corte: sale y entra
+    [14.4, 170, 975, 240], [17.5, 170, 1160, 240],                       // mail, contraseña, carpeta
+    [19.5, 1300, 1160, 240], [19.9, -200, 800, 240, 0], [19.95, 170, 810, 240],
+    [23.2, 170, 1110, 240],                                              // baja a las alertas
+    [25.3, 1300, 1110, 240], [25.7, -200, 650, 240, 0], [25.75, 170, 650, 240],
+    [27.1, 170, 780, 240], [28.6, 170, 925, 240], [30.9, 170, 1060, 240], // pasos y chips
+    [33.5, 1300, 1060, 240], [33.9, -200, 830, 240, 0], [33.95, 170, 830, 240],
+    [36.2, 170, 975, 240], [37.6, 170, 1115, 240],                       // baja por la lista mientras se ordena
+    [39.2, 1300, 1115, 240], [39.6, -200, 1370, 440, 0], [39.65, 540, 1370, 440], // cierre al centro
   ],
   poses: [[-1, 'normal'], [2.98, 'alerta'], [5.68, 'saluda'], [7.74, 'duda'], [9.58, 'senala'],
-          [20.46, 'normal'], [21.64, 'duda'], [23.58, 'alerta'], [24.7, 'izquierda'], [25.9, 'senala'],
-          [31, 'arriba'], [33.95, 'normal'], [35.18, 'senala'], [38.3, 'contento']],
+          [20.46, 'normal'], [21.64, 'duda'], [23.58, 'alerta'], [24.1, 'senala'],
+          [33.95, 'normal'], [35.18, 'senala'], [38.3, 'contento']],
   golpes: [0.6, 2.98, 5.98, 10.1, 13.74, 16.32, 19.06, 23.58, 26.48, 31.26, 32.04, 33.08, 34.5, 38.4, 41.06],
   parpadeos: [1.8, 4.9, 8.9, 12.2, 15.0, 18.5, 22.2, 27.0, 30.0, 34.0, 37.0, 43.0],
 });

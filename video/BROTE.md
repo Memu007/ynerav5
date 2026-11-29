@@ -39,7 +39,7 @@ node video/render.js X           # escribe video/ynera-X.mp4, unos 3 min
 ```
 
 - **`brote.js`** tiene todo lo que se mueve; la página solo describe el guion con datos:
-  - `lugar`: dónde está Brote y de qué tamaño. Viaja 0,4 s hacia cada lugar nuevo.
+  - `lugar`: dónde está Brote y de qué tamaño: `[t, cx, cy, ancho, duración]`. Salta en arco hacia cada lugar nuevo en 0,4 s, o en la duración que se le dé; con 0 aparece ahí directo.
   - `poses`: normal, saluda, senala, contento, alerta, duda.
   - `golpes`: salta y se aplasta en los momentos fuertes (cuando entra algo en pantalla).
   - `parpadeos`: segundos fijos, para que el render salga siempre igual.
@@ -48,6 +48,10 @@ node video/render.js X           # escribe video/ynera-X.mp4, unos 3 min
 - **Tiempos:** salen de Whisper (`word_timestamps=True`) sobre la voz final. Si se rehace la voz, se rehacen los tiempos.
 - **Boca:** `boca.py` mide el volumen por cuadro (`X-boca.js`, se rehace, no va al repo).
 - **Sonido:** `render.js` mezcla la voz desde `VIDEO.voice.at` y baja la música al 30%.
+- **Estilo de movimiento (decidido):** Brote no se queda quieto en una esquina.
+  - En el gancho y en el cierre va grande y al centro.
+  - En el resto, las tarjetas van angostas a la derecha (clase `angosta`, `left: 330px`) y Brote vive en la columna de la izquierda (x 170, 240 px de ancho). Salta a la altura de lo que se está nombrando y lo señala.
+  - En cada corte de escena sale por la derecha unos 0,4 s antes y entra por la izquierda en el corte (un lugar con duración 0 fuera de cuadro, en x −200, y el siguiente en la columna).
 - **Zona segura de TikTok:** nada importante debajo de y = 1520 ni pegado al borde derecho. Brote, en la esquina, no puede tapar tarjetas ni subtítulos: revisar cuadros sueltos antes del render completo.
 
 ### Lo que se sabe de voces que retienen
@@ -80,7 +84,7 @@ La idea es usar pocos movimientos y que se vean bien. Todo es SVG, con las poses
 - **Qué no hace:** no camina, no es 3D y la boca no forma cada sílaba, solo se abre y se cierra. Para una mascota de caricatura alcanza, y es barato de mantener.
 - **Dónde va:**
   - En el gancho, grande y centrado.
-  - En el resto, abajo a un costado, a unos 380 px de ancho, para dejar el centro al contenido.
+  - En el resto, en una columna a la izquierda, al lado de lo que nombra (ver "Estilo de movimiento").
 
 ### Primer video: "El ex empleado que todavía entra" (45 s)
 

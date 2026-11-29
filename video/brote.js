@@ -51,7 +51,8 @@ const DIBUJO = `
     <ellipse id="boca" cx="54" cy="87" fill="#17131F"/>
   </g>`;
 
-// voz: segundo en que arranca la voz. lugar: [[t, cx, cy, ancho]] en px del cuadro; salta 0,4 s hacia cada uno.
+// voz: segundo en que arranca la voz. lugar: [[t, cx, cy, ancho, duración]] en px del cuadro; salta hacia
+// cada uno en 0,4 s, o en la duración si se da. Duración 0: aparece ahí, para entrar por el otro lado tras un corte.
 // poses: [[t, nombre]]. golpes: segundos en que salta y se aplasta. parpadeos: segundos fijos.
 function brote({ voz, lugar, poses, golpes, parpadeos }) {
   const el = document.getElementById('brote');
@@ -64,7 +65,7 @@ function brote({ voz, lugar, poses, golpes, parpadeos }) {
     // Lugar y tamaño: va de un lugar al otro en un salto en arco, inclinado hacia donde va.
     const i = lugar.findLastIndex(l => l[0] <= t);
     const ahora = lugar[Math.max(i, 0)], antes = lugar[Math.max(i - 1, 0)];
-    const v = clamp((t - ahora[0]) / 0.4), m = ease(v);
+    const dur = ahora[4] ?? 0.4, v = dur ? clamp((t - ahora[0]) / dur) : 1, m = ease(v);
     const [cx, cy, w] = [1, 2, 3].map(k => lerp(antes[k], ahora[k], m));
     const dx = ahora[1] - antes[1], tramo = Math.hypot(dx, ahora[2] - antes[2]);
     const arco = v < 1 ? Math.sin(Math.PI * v) * Math.min(0.35 * w, 0.25 * tramo) : 0;
@@ -105,7 +106,7 @@ function brote({ voz, lugar, poses, golpes, parpadeos }) {
     $('cuerpo').setAttribute('transform',
       `translate(${tiembla.toFixed(2)} ${(-2.5 * b).toFixed(2)}) rotate(${inclina.toFixed(2)} 54 108) translate(54 108) scale(${sx.toFixed(3)} ${sy.toFixed(3)}) translate(-54 -108)`);
     $('hojas').setAttribute('transform', `rotate(${(4 * Math.sin(t * Math.PI * 2 / 1.9) + 14 * resorte).toFixed(2)} 54 6)`);
-    $('sombra').setAttribute('rx', (44 * (1 - (salto + arco) / w * 3)).toFixed(1));
+    $('sombra').setAttribute('rx', (44 * Math.max(0.2, 1 - (salto + arco) / w * 3)).toFixed(1));
 
     // Ojos: arcos si está contento, pupilas chicas en alerta, parpadeo en momentos fijos.
     const contento = pose === 'contento';
