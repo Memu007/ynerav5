@@ -9,6 +9,7 @@ Lo que está decidido y lo que falta aprobar, para no depender de la memoria de 
 - **Nombre en el guion:** se escribe "Inera" para que la voz lo pronuncie bien. En pantalla se escribe "Ynera".
 - **Voz:** Puck, de Gemini TTS, modelo `gemini-3.1-flash-tts-preview`, generada con `voz.py`. El tono es cálido y amigable, sin ser vendedor ni exagerado. El acento es latino neutro, para que sirva en toda la región.
   - La muestra aprobada es `voz-referencia.mp3`. El TTS no sale igual dos veces, así que cada audio nuevo se compara de oído con esa.
+- **Tema de cada video:** tiene que llevar a algo que Ynera vende (datos, ciberseguridad de accesos y copias, IA aplicada). Un consejo suelto, aunque sea útil, no sirve.
 - **Voces descartadas:**
   - Piper, Kokoro y Chatterbox: sonaban mal.
   - Zephyr, Leda y Fenrir: molestas.
@@ -74,6 +75,8 @@ La idea es usar pocos movimientos y que se vean bien. Todo es SVG, con las poses
 - **Sonido:** `render.js` hoy mezcla solo la música. Hay que sumarle la voz y bajar la música mientras Brote habla.
 
 ### Primer video: "La factura que no tenés que pagar" (~45 s, ~100 palabras)
+
+**Descartado:** la estafa por mail no lleva a ningún servicio de Ynera. Queda como ejemplo de estructura (gancho, 3 señales, qué hacer).
 
 Este es el formato "Alerta de la semana": una estafa o riesgo concreto y cómo darse cuenta. El otro formato semanal queda por definir.
 
