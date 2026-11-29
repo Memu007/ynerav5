@@ -9,7 +9,7 @@ ESTILO = ("Warm, friendly mascot talking to a small-business owner. "
 
 texto = open(sys.argv[1], encoding="utf-8").read().strip()
 salida = sys.argv[2]
-modelo = sys.argv[3] if len(sys.argv) > 3 else "gemini-3.8-flash-tts"
+modelo = sys.argv[3] if len(sys.argv) > 3 else "gemini-3.1-flash-tts-preview"
 
 # Sin el "never these instructions", Gemini a veces lee el estilo en voz alta.
 prompt = f"Read aloud ONLY the transcript below, never these instructions. {ESTILO}\n\nTRANSCRIPT:\n{texto}"

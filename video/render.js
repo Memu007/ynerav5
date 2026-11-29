@@ -8,6 +8,7 @@
 // Requiere Playwright con Chromium y ffmpeg instalados.
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
+const fs = require('fs');
 const path = require('path');
 
 const FPS = 30;
@@ -21,13 +22,23 @@ const output = `ynera${suffix}.mp4`;
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   await page.goto('file://' + path.join(dir, `${name}.html`));
   await page.evaluate(() => window.ready);
-  const SECONDS = await page.evaluate(() => window.VIDEO.duration);
+  const { duration: SECONDS, voice } = await page.evaluate(() => window.VIDEO);
   await Promise.all((await page.$$('img')).map(img => img.evaluate(el => el.decode())));
+
+  // Sonido: la música (si hay) y la voz de Brote (si la página la pide en VIDEO.voice).
+  // Con las dos, la música baja para que la voz se entienda.
+  const music = path.join(dir, `musica${suffix}.wav`);
+  const audio = [], mix = [];
+  if (fs.existsSync(music)) { audio.push('-i', music); mix.push(`[${mix.length + 1}:a]volume=${voice ? 0.3 : 1}[a${mix.length}]`); }
+  if (voice) { audio.push('-i', path.join(dir, voice.src)); mix.push(`[${mix.length + 1}:a]adelay=${voice.at * 1000}:all=1[a${mix.length}]`); }
+  const audioArgs = mix.length === 0 ? [] : ['-filter_complex',
+    mix.join(';') + ';' + mix.map((_, i) => `[a${i}]`).join('') + `amix=inputs=${mix.length}:normalize=0[a]`,
+    '-map', '0:v', '-map', '[a]'];
 
   const ffmpeg = spawn('ffmpeg', [
     '-y', '-loglevel', 'error',
     '-f', 'image2pipe', '-framerate', String(FPS), '-c:v', 'mjpeg', '-i', '-',
-    '-i', path.join(dir, `musica${suffix}.wav`),
+    ...audio, ...audioArgs,
     '-c:v', 'libx264', '-preset', 'slow', '-crf', '17', '-pix_fmt', 'yuv420p',
     '-c:a', 'aac', '-b:a', '192k', '-t', String(SECONDS), '-movflags', '+faststart',
     path.join(dir, output),

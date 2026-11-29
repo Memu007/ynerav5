@@ -7,8 +7,8 @@ Lo que está decidido y lo que falta aprobar, para no depender de la memoria de 
 - **Plan:** 2 videos por semana, unos 45 s cada uno, para dueños de pymes.
 - **Mascota:** la propuesta B, "Brote", de `mascota.html` / `mascota.png`. Tiene el símbolo de Ynera como cara, un brote arriba y bracitos.
 - **Nombre en el guion:** se escribe "Inera" para que la voz lo pronuncie bien. En pantalla se escribe "Ynera".
-- **Voz:** Puck, de Gemini TTS, generada con `voz.py`. El tono es cálido y amigable, sin ser vendedor ni exagerado. El acento es latino neutro, para que sirva en toda la región.
-  - Pendiente: confirmar qué muestra de Puck queda (ver abajo). La aprobada se guarda como `voz-referencia.mp3`. El TTS no sale igual dos veces, así que la receta sola no alcanza.
+- **Voz:** Puck, de Gemini TTS, modelo `gemini-3.1-flash-tts-preview`, generada con `voz.py`. El tono es cálido y amigable, sin ser vendedor ni exagerado. El acento es latino neutro, para que sirva en toda la región.
+  - La muestra aprobada es `voz-referencia.mp3`. El TTS no sale igual dos veces, así que cada audio nuevo se compara de oído con esa.
 - **Voces descartadas:**
   - Piper, Kokoro y Chatterbox: sonaban mal.
   - Zephyr, Leda y Fenrir: molestas.
@@ -25,6 +25,20 @@ GEMINI_API_KEY=... python3 video/voz.py guion.txt voz.mp3 [modelo]
 - **Cupo gratis:** 10 audios por día por modelo. Modelos con TTS: `gemini-3.8-flash-tts`, `gemini-3.1-flash-tts-preview`, `gemini-2.5-flash-preview-tts` y `gemini-2.5-pro-preview-tts`.
 - **Lectura de instrucciones:** si el prompt no dice "Read aloud ONLY the transcript…", Gemini lee el estilo en voz alta. Tampoco conviene alargar el estilo, porque con prompts largos vuelve a pasar.
 - **Verificación:** transcribir el audio con Whisper y comparar con el guion. Así se detectan palabras cambiadas, por ejemplo "la ella" en vez de "la AI".
+
+### Cómo hacer que Brote hable
+
+`brote.html` es una prueba de 10 s con todo armado: voz, boca, poses, subtítulo palabra por palabra y el mail de ejemplo.
+
+```bash
+python3 video/boca.py video/voz-referencia.mp3 video/brote-boca.js
+node video/render.js brote
+```
+
+- `boca.py` mide el volumen de la voz en cada cuadro y escribe cuánto abre la boca (`brote-boca.js`, se rehace, no va al repo).
+- La página pide su voz con `VIDEO.voice = { src, at }`; `render.js` la mezcla a partir del segundo `at` y, si hay música, la baja al 30%.
+- Los tiempos de cada palabra del subtítulo salen de Whisper (`word_timestamps=True`) sobre el mismo audio.
+- Brote se achica a la esquina en una pausa de la voz y sin subtítulo, porque en el camino lo tapa.
 
 ### Lo que se sabe de voces que retienen
 
