@@ -14,6 +14,8 @@ const BRAZOS = {
   normal:   [[2, 70, -10, 84, -6, 96], [106, 70, 118, 84, 114, 96]],
   saluda:   [[2, 70, -10, 84, -6, 96], [106, 70, 122, 60, 122, 42]],
   senala:   [[2, 70, -10, 84, -6, 96], [106, 70, 124, 58, 136, 40]],
+  izquierda:[[2, 70, -16, 58, -28, 40], [106, 70, 118, 84, 114, 96]],
+  arriba:   [[2, 70, -24, 48, -20, 8], [106, 70, 118, 84, 114, 96]],
   contento: [[2, 70, -14, 60, -14, 44], [106, 70, 122, 60, 122, 44]],
   alerta:   [[2, 70, -14, 56, -18, 38], [106, 70, 122, 56, 126, 38]],
   duda:     [[2, 70, -16, 72, -24, 60], [106, 70, 124, 72, 132, 60]],
@@ -49,7 +51,7 @@ const DIBUJO = `
     <ellipse id="boca" cx="54" cy="87" fill="#17131F"/>
   </g>`;
 
-// voz: segundo en que arranca la voz. lugar: [[t, cx, cy, ancho]] en px del cuadro; viaja 0,4 s hacia cada uno.
+// voz: segundo en que arranca la voz. lugar: [[t, cx, cy, ancho]] en px del cuadro; salta 0,4 s hacia cada uno.
 // poses: [[t, nombre]]. golpes: segundos en que salta y se aplasta. parpadeos: segundos fijos.
 function brote({ voz, lugar, poses, golpes, parpadeos }) {
   const el = document.getElementById('brote');
@@ -59,11 +61,14 @@ function brote({ voz, lugar, poses, golpes, parpadeos }) {
   const pupilas = el.querySelectorAll('.pupila');
 
   return t => {
-    // Lugar y tamaño, con entrada desde abajo y rebote.
+    // Lugar y tamaño: va de un lugar al otro en un salto en arco, inclinado hacia donde va.
     const i = lugar.findLastIndex(l => l[0] <= t);
     const ahora = lugar[Math.max(i, 0)], antes = lugar[Math.max(i - 1, 0)];
-    const m = ease((t - ahora[0]) / 0.4);
+    const v = clamp((t - ahora[0]) / 0.4), m = ease(v);
     const [cx, cy, w] = [1, 2, 3].map(k => lerp(antes[k], ahora[k], m));
+    const dx = ahora[1] - antes[1], tramo = Math.hypot(dx, ahora[2] - antes[2]);
+    const arco = v < 1 ? Math.sin(Math.PI * v) * Math.min(0.35 * w, 0.25 * tramo) : 0;
+    const inclina = v < 1 ? Math.sign(dx) * Math.min(10, Math.abs(dx) / 30) * Math.sin(Math.PI * v) : 0;
     const e = clamp((t - lugar[0][0]) / 0.5);
     const entra = (1 - e) ** 3 * Math.cos(e * 5) * 700;
 
@@ -73,7 +78,7 @@ function brote({ voz, lugar, poses, golpes, parpadeos }) {
     const salto = d < 0.3 ? Math.sin(Math.PI * d / 0.3) * 0.12 * w : 0;
     const resorte = d >= 0.3 ? Math.exp(-(d - 0.3) * 7) * Math.cos((d - 0.3) * 24) : 0;
     const estira = d < 0.3 ? 0.12 * Math.sin(Math.PI * d / 0.3) : -0.2 * resorte;
-    Object.assign(el.style, { left: `${cx - w / 2}px`, top: `${cy - w / 2 - salto + entra}px`, width: `${w}px` });
+    Object.assign(el.style, { left: `${cx - w / 2}px`, top: `${cy - w / 2 - salto - arco + entra}px`, width: `${w}px` });
 
     // Boca según el volumen de la voz en este cuadro; en los picos cabecea.
     const b = window.BOCA[Math.round((t - voz) * 30)] || 0;
@@ -98,9 +103,9 @@ function brote({ voz, lugar, poses, golpes, parpadeos }) {
     const sy = 1 + resp + estira, sx = 1 - resp - estira * 0.7;
     const tiembla = pose === 'alerta' && t - desde < 0.4 ? 3 * Math.sin(t * 80) : 0;
     $('cuerpo').setAttribute('transform',
-      `translate(${tiembla.toFixed(2)} ${(-2.5 * b).toFixed(2)}) translate(54 108) scale(${sx.toFixed(3)} ${sy.toFixed(3)}) translate(-54 -108)`);
+      `translate(${tiembla.toFixed(2)} ${(-2.5 * b).toFixed(2)}) rotate(${inclina.toFixed(2)} 54 108) translate(54 108) scale(${sx.toFixed(3)} ${sy.toFixed(3)}) translate(-54 -108)`);
     $('hojas').setAttribute('transform', `rotate(${(4 * Math.sin(t * Math.PI * 2 / 1.9) + 14 * resorte).toFixed(2)} 54 6)`);
-    $('sombra').setAttribute('rx', (44 * (1 - salto / w * 3)).toFixed(1));
+    $('sombra').setAttribute('rx', (44 * (1 - (salto + arco) / w * 3)).toFixed(1));
 
     // Ojos: arcos si está contento, pupilas chicas en alerta, parpadeo en momentos fijos.
     const contento = pose === 'contento';

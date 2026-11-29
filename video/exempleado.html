@@ -167,11 +167,22 @@ const FRASES = [
 
 const mover = brote({
   voz: window.VIDEO.voice.at,
-  // [segundo, centro x, centro y, ancho]: grande en el gancho, a la esquina en la pausa antes de "Pasa", al centro en el cierre.
-  lugar: [[-1, 540, 1250, 620], [7.2, 230, 1375, 340], [39.6, 540, 1370, 440]],
-  poses: [[-1, 'normal'], [2.98, 'alerta'], [5.68, 'saluda'], [7.74, 'duda'], [9.58, 'normal'], [12.74, 'senala'],
-          [20.46, 'normal'], [21.64, 'duda'], [23.58, 'alerta'], [25.9, 'senala'], [33.9, 'normal'], [35.18, 'senala'],
-          [39.6, 'contento']],
+  // [segundo, centro x, centro y, ancho]. Salta hacia lo que se nombra y lo señala, siempre en la franja
+  // libre de abajo (y 1190–1520) para no tapar tarjetas ni subtítulos.
+  lugar: [
+    [-1, 540, 1250, 620],                         // gancho: grande y al centro
+    [7.2, 540, 1200, 460], [9.2, 272, 1200, 320],  // se achica; salta a señalar la ficha
+    [12.55, 372, 1360, 300],                      // la lista de accesos
+    [20.2, 700, 1330, 320],                       // a la derecha; las alertas entran a su izquierda
+    [25.8, 300, 1310, 300],                       // "Hacé esta prueba"
+    [30.9, 254, 1310, 300], [31.7, 482, 1310, 300], [32.7, 764, 1310, 300], // debajo de cada chip
+    [33.95, 540, 1360, 300], [35, 372, 1360, 300], // presenta la revisión
+    [38.1, 620, 1360, 300],                       // festeja cuando todo pasa a verde
+    [39.6, 540, 1370, 440],                       // cierre al centro
+  ],
+  poses: [[-1, 'normal'], [2.98, 'alerta'], [5.68, 'saluda'], [7.74, 'duda'], [9.58, 'senala'],
+          [20.46, 'normal'], [21.64, 'duda'], [23.58, 'alerta'], [24.7, 'izquierda'], [25.9, 'senala'],
+          [31, 'arriba'], [33.95, 'normal'], [35.18, 'senala'], [38.3, 'contento']],
   golpes: [0.6, 2.98, 5.98, 10.1, 13.74, 16.32, 19.06, 23.58, 26.48, 31.26, 32.04, 33.08, 34.5, 38.4, 41.06],
   parpadeos: [1.8, 4.9, 8.9, 12.2, 15.0, 18.5, 22.2, 27.0, 30.0, 34.0, 37.0, 43.0],
 });
