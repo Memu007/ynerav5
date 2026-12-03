@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ynera · las copias de seguridad</title>
+<!--
+  TikTok de 41 s: "¿Alguna vez probaste restaurar una copia?". Guion en guion-copias.txt, guía en BROTE.md.
+  Exportar: python3 video/boca.py video/voz-copias.mp3 video/copias-boca.js
+            python3 video/musica.py copias && node video/render.js copias
+  Las copias y fechas son ilustrativas, no datos de clientes.
+  Los tiempos son segundos del video: los de Whisper sobre la voz + 0,6 s (VIDEO.voice.at).
+-->
+<link rel="stylesheet" href="base.css">
+<style>
+/* Zonas fijas: subtítulo arriba (220–540), contenido en el medio (600–1130), Brote abajo.
+   Debajo de 1520 y a la derecha tapan los botones de TikTok. */
+#sub{position:absolute;left:60px;right:60px;top:220px;z-index:20}
+#sub p{position:absolute;inset:0 0 auto;text-align:center;font-weight:700;font-size:108px;letter-spacing:-.035em;line-height:1;
+  text-shadow:0 8px 40px rgb(0 0 0/.7)}
+#sub span{display:inline-block}
+#brote{position:absolute;overflow:visible;z-index:10}
+.card{top:600px}
+.row{padding:26px 0}
+.alert{z-index:5}
+.sello{font-size:40px;font-weight:700;letter-spacing:.08em;color:var(--alerta);border:5px solid var(--alerta);border-radius:14px;padding:6px 18px;rotate:-8deg}
+.cuenta{margin-top:26px;font-size:52px;font-weight:600}
+.cuenta b{color:var(--alerta)}
+.who small.a{display:block}
+/* Escenas 2 a 6: el contenido va a la derecha y deja a la izquierda una columna para Brote. */
+.angosta .card,.angosta .alert,.angosta .proof{left:330px}
+.angosta .row{font-size:40px}
+.angosta .step{font-size:40px}
+.angosta .chips span{font-size:38px;padding:18px 26px}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 · Gancho (0–5,8 s): hay copia, pero nadie probó restaurarla. -->
+<section class="sc" data-in="0" data-out="5.8">
+  <canvas class="bg" data-seq="corteza" width="1080" height="1920"></canvas>
+  <div class="shade full"></div>
+  <div class="card">
+    <h4>Copias de seguridad</h4>
+    <div class="row"><div class="who">Última copia<small>ayer, 23:00</small></div><span class="st ok">Hecha</span></div>
+    <div class="row a rise" style="--d:3.5"><div class="who">Última restauración probada<small>—</small></div><span class="st no a pop" style="--d:5.08">Nunca</span></div>
+  </div>
+</section>
+
+<!-- 2 · Presentación (5,8–8,95 s). -->
+<section class="sc" data-in="5.8" data-out="8.95">
+  <canvas class="bg" data-seq="semilla" width="1080" height="1920"></canvas>
+  <div class="shade full"></div>
+</section>
+
+<!-- 3 · El día que la necesita (8,95–13,5 s). -->
+<section class="sc angosta" data-in="8.95" data-out="13.5">
+  <canvas class="bg" data-seq="corteza" width="1080" height="1920"></canvas>
+  <div class="shade full"></div>
+  <div class="card a rise" style="--d:9.14">
+    <h4>El día del problema</h4>
+    <div class="row a rise" style="--d:9.92"><div class="who">Se pierde el sistema<small>hay que recuperar</small></div><span class="st no a pop" style="--d:10.38">Urgente</span></div>
+    <div class="row a rise" style="--d:11.16"><div class="who">Se abre la copia<small>la que nadie probó</small></div><span class="st no a pop" style="--d:12.56">No sirve</span></div>
+  </div>
+</section>
+
+<!-- 4 · Tres formas de que falle (13,5–18,9 s). -->
+<section class="sc angosta" data-in="13.5" data-out="18.9">
+  <canvas class="bg" data-seq="raices" width="1080" height="1920"></canvas>
+  <div class="shade full"></div>
+  <div class="card">
+    <h4>Por qué falla</h4>
+    <div class="row a rise" style="--d:13.64"><div class="who">Vieja<small>la última es de hace meses</small></div><span class="st no a pop" style="--d:14.02">Vencida</span></div>
+    <div class="row a rise" style="--d:14.8"><div class="who">En la misma computadora<small>la que se rompió</small></div><span class="st no a pop" style="--d:16.6">Rota</span></div>
+    <div class="row a rise" style="--d:17.1"><div class="who">El archivo<small>no se puede abrir</small></div><span class="st no a pop" style="--d:17.98">Dañada</span></div>
+  </div>
+</section>
+
+<!-- 5 · Una esperanza (18,9–23,0 s). -->
+<section class="sc angosta" data-in="18.9" data-out="23.0">
+  <canvas class="bg" data-seq="semilla" width="1080" height="1920"></canvas>
+  <div class="shade full"></div>
+  <div class="card a pop" style="--d:19.16">
+    <h4>Copia sin restaurar</h4>
+    <div class="row"><div class="who">Última prueba<small>nunca se restauró</small></div><span class="st no a pop" style="--d:19.98">Nunca</span></div>
+    <div class="row a rise" style="--d:21.2"><div class="who">Lo que es<small>solo una</small></div><span class="st no a pop" style="--d:21.84">Esperanza</span></div>
+  </div>
+</section>
+
+<!-- 6 · La prueba (23,0–29,45 s). -->
+<section class="sc angosta" data-in="23" data-out="29.45" style="--c:var(--ok)">
+  <canvas class="bg" data-seq="copa" width="1080" height="1920"></canvas>
+  <div class="shade full"></div>
+  <div class="proof" style="top:600px">
+    <span class="pill a pop" style="--d:23.5">Hacé esta prueba</span>
+    <div class="steps" style="margin-top:30px">
+      <div class="step a rise" style="--d:24.36"><i>1</i>Elegí un archivo de ayer</div>
+      <div class="step a rise" style="--d:26.1"><i>2</i>Pedí restaurarlo</div>
+    </div>
+    <div class="chips" style="margin-top:30px">
+      <span class="a pop" style="--d:28.72;color:var(--alerta)">Cuánto tardan</span>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · El servicio (29,45–36,45 s): cómo se copia y cómo se recupera, con prioridades. -->
+<section class="sc angosta" data-in="29.45" data-out="36.45">
+  <canvas class="bg" data-seq="corteza" width="1080" height="1920"></canvas>
+  <div class="shade full"></div>
+  <div class="card a pop" style="--d:30.4">
+    <h4>Revisión de copias · Ynera</h4>
+    <div class="row a rise" style="--d:31.22"><div class="who">Cómo se copia<small>qué, cuándo y dónde</small></div>
+      <span class="swap" style="--x:32.4"><span class="st no">Sin ver</span><span class="st ok">Revisado</span></span></div>
+    <div class="row a rise" style="--d:32.68"><div class="who">Cómo se recupera<small>con prueba real</small></div>
+      <span class="swap" style="--x:33.7"><span class="st no">Sin ver</span><span class="st ok">Revisado</span></span></div>
+    <div class="row a rise" style="--d:34.54"><div class="who">Qué arreglar primero<small class="a pop" style="--d:35.6">Con prioridades</small></div>
+      <span class="swap" style="--x:35.6"><span class="st no">Pendiente</span><span class="st ok">Ordenado</span></span></div>
+  </div>
+</section>
+
+<!-- Cierre (36.45 s en adelante). -->
+<section class="sc" data-in="36.45" data-out="99">
+  <canvas class="bg" data-seq="bosque" width="1080" height="1920"></canvas>
+  <div class="shade full"></div>
+  <svg class="logo a pop" style="--d:36.55;left:190px;top:620px;width:700px" viewBox="-4 -4 491 118" aria-label="Ynera"><use href="#lockup"/></svg>
+  <p style="position:absolute;left:0;right:0;top:860px;text-align:center">
+    <span class="pill a pop" style="--d:37.96;--c:var(--ok);font-size:44px">Primera charla gratis</span>
+  </p>
+  <p style="position:absolute;left:0;right:0;top:980px;text-align:center"><span class="cta a rise" style="--d:37.1">yneralabs.com</span></p>
+</section>
+
+<div id="sub"></div>
+<svg id="brote" aria-label="Brote"></svg>
+<div id="flash"></div>
+<div id="bar"></div>
+</div>
+
+<script>window.VIDEO = { duration: 41, cuts: [5.8, 8.95, 13.5, 18.9, 23, 29.45, 36.45], drop: 5.8, voice: { src: 'voz-copias.mp3', at: 0.6 } };</script>
+<script src="base.js"></script>
+<script src="brote.js"></script>
+<script src="copias-boca.js"></script>
+<script>
+const ROJO = 'var(--alerta)', VERDE = 'var(--ok)', NARANJA = 'var(--root)';
+
+// [texto, segundo de cada palabra, color de las *palabras* resaltadas]. 0: ya está en el primer cuadro.
+const FRASES = [
+  ['¿Tenés *copias* de seguridad?', 0, VERDE],
+  ['de tu sistema', [2.18, 2.36, 2.46]],
+  ['¿Alguna vez probaste', [3.5, 3.88, 4.08]],
+  ['*restaurar* una?', [4.54, 5.08], ROJO],
+  ['Soy *Brote*, de *Ynera*', [5.98, 6.22, 6.84, 7.04], VERDE],
+  ['Pasa seguido', [7.98, 8.24]],
+  ['La empresa se *entera*', [9.14, 9.26, 9.62, 9.92], ROJO],
+  ['de que la *copia*', [10.14, 10.3, 10.38, 10.6], NARANJA],
+  ['no *sirve*', [10.88, 11.16], ROJO],
+  ['el día que', [11.54, 11.94, 12.16]],
+  ['la *necesita*', [12.28, 12.56], ROJO],
+  ['Puede estar *vieja*', [13.64, 13.82, 14.02], ROJO],
+  ['puede estar en', [14.8, 14.98, 15.16]],
+  ['la *misma* computadora', [15.36, 15.48, 15.74], NARANJA],
+  ['que se *rompió*', [16.3, 16.42, 16.6], ROJO],
+  ['o puede no', [17.1, 17.54, 17.78]],
+  ['*abrir*', [17.98], ROJO],
+  ['Una copia que', [18.92, 19.16, 19.48]],
+  ['*nunca* se *restauró*', [19.7, 19.98, 20.32], ROJO],
+  ['es solo una', [20.72, 21.22, 21.52]],
+  ['*esperanza*', [21.84], ROJO],
+  ['Hacé esta *prueba*', [23.1, 23.38, 23.5], VERDE],
+  ['Elegí un *archivo*', [24.36, 24.68, 24.9], NARANJA],
+  ['de *ayer*', [25.18, 25.38], NARANJA],
+  ['Pedí que lo', [26.1, 26.26, 26.38]],
+  ['*restauren*', [26.66], VERDE],
+  ['desde la *copia*', [27.02, 27.2, 27.46], NARANJA],
+  ['y fijate', [27.78, 28.12]],
+  ['cuánto *tardan*', [28.72, 29.2], ROJO],
+  ['En *Ynera*', [29.56, 30.4], VERDE],
+  ['revisamos cómo', [31.22, 31.62]],
+  ['se *copia*', [31.88, 32.16], VERDE],
+  ['y cómo se', [32.44, 32.68, 32.82]],
+  ['*recupera*', [33.1], VERDE],
+  ['un sistema', [33.44, 33.62]],
+  ['y te *decimos*', [34.22, 34.32, 34.54], VERDE],
+  ['qué *arreglar*', [34.92, 35.2], NARANJA],
+  ['*primero*', [35.6], NARANJA],
+  ['La primera charla', [36.58, 36.84, 37.14]],
+  ['es *gratis*', [37.6, 37.96], VERDE],
+];
+
+const mover = brote({
+  voz: window.VIDEO.voice.at,
+  // [segundo, centro x, centro y, ancho, duración]. En las escenas del medio vive en la columna de la izquierda
+  // (x 170, 280 px) y salta a la altura de lo que se nombra. Antes de cada corte se va por la derecha y entra por la izquierda.
+  lugar: [
+    [-1, 540, 1300, 620],                                                // gancho: grande y al centro
+    [5.6, 540, 1250, 520],                                               // "Soy Brote": todavía no hay tarjeta
+    [8.6, 1300, 1250, 520], [8.95, -200, 790, 280, 0], [9.0, 170, 790, 280],
+    [10.0, 170, 975, 280], [12.2, 170, 975, 280],
+    [13.1, 1300, 975, 280], [13.5, -200, 790, 280, 0], [13.55, 170, 790, 280],
+    [14.6, 170, 975, 280], [16.4, 170, 1160, 280],                       // vieja, misma computadora, no abre
+    [18.5, 1300, 1160, 280], [18.9, -200, 800, 280, 0], [18.95, 170, 800, 280],
+    [19.8, 170, 975, 280],                                               // nunca, esperanza
+    [22.6, 1300, 975, 280], [23.0, -200, 670, 280, 0], [23.05, 170, 670, 280],
+    [24.2, 170, 780, 280], [26.0, 170, 925, 280], [28.4, 170, 1060, 280], // pasos y chip
+    [29.05, 1300, 1060, 280], [29.45, -200, 830, 280, 0], [29.5, 170, 830, 280],
+    [32.4, 170, 975, 280], [34.2, 170, 1115, 280],                       // baja por la lista
+    [36.05, 1300, 1115, 280], [36.45, -200, 1370, 440, 0], [36.5, 540, 1370, 440],
+  ],
+  poses: [[-1, 'normal'], [4.54, 'duda'], [5.98, 'saluda'], [9.0, 'duda'], [13.64, 'alerta'], [19.0, 'normal'], [19.7, 'duda'],
+          [23.1, 'senala'], [29.5, 'normal'], [30.4, 'senala'], [35.6, 'contento']],
+  golpes: [0.6, 5.08, 5.98, 10.88, 12.56, 14.02, 16.6, 17.98, 19.98, 21.84, 23.5, 28.72, 32.16, 33.1, 35.6, 37.96],
+  parpadeos: [1.8, 4.0, 7.5, 11.0, 14.5, 18.0, 22.0, 25.0, 27.5, 31.0, 34.0, 39.0],
+});
+const subs = subtitulos(FRASES);
+// El ritmo ya sacude la cámara en VIDEO.drop; estos son los otros momentos fuertes.
+const punch = camara([5.08, 12.56, 17.98, 21.84, 28.72, 35.6, 37.96]);
+
+const seekBase = window.seek;
+window.seek = t => { seekBase(t); mover(t); subs(t); punch(t); };
+window.ready.then(() => window.seek(Number(new URLSearchParams(location.search).get('t') || 0)));
+</script>
+</body>
+</html>

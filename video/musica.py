@@ -23,6 +23,9 @@ PIECES = {
     "ciberseguridad": dict(dur=29, drop=4, end=23.5, hit=25, busy=13, key=-2),
     "desarrollo": dict(dur=29, drop=4, end=23.5, hit=25, busy=12, key=2),
     "exempleado": dict(dur=45, drop=6, end=39.5, hit=41, busy=20, key=-2),
+    "informe": dict(dur=45, drop=7.5, end=39, hit=40.6, busy=20, key=0),
+    "asistente": dict(dur=47.5, drop=8.5, end=42.8, hit=44.6, busy=22, key=2),
+    "copias": dict(dur=41, drop=5.8, end=36.3, hit=37.9, busy=18, key=-3),
 }
 NAME = sys.argv[1] if len(sys.argv) > 1 else "video"
 P = PIECES[NAME]

@@ -103,6 +103,18 @@ Lleva a la revisión de accesos de Ynera. Archivos: `guion-exempleado.txt`, `voz
 - **"tu sistema", en singular:** la oferta cubre un sistema; prometer "todos tus accesos" sería de más.
 - **Nombres y pantallas inventados:** Martín Gómez y las alertas son de ejemplo.
 
+### Los otros tres: datos, implementación y seguridad (mismo molde que el ex empleado)
+
+Cada uno lleva a un servicio que ya está en el sitio y cierra con "la primera charla es gratis". Guion en `guion-X.txt`, voz en `voz-X.mp3`, página en `X.html`. Los números, archivos y preguntas que se ven son ilustrativos.
+
+| Archivo | Tema | Gancho | Prueba que se le pide al cliente | Servicio al que lleva |
+|---|---|---|---|---|
+| `informe` (45 s) | Datos | El informe que sale distinto cada vez (48.000 / 46.000 / 49.000) | Comparar el total del mes en tres archivos | Panel con fuentes conectadas y reglas de actualización acordadas |
+| `asistente` (47,5 s) | Implementación | El equipo responde siempre las mismas preguntas | Anotar las cinco preguntas más repetidas de una semana | Asistente para un conjunto definido de documentos, probado con preguntas reales y con revisión humana; "si no conviene, te lo decimos" |
+| `copias` (41 s) | Seguridad | "¿Alguna vez probaste restaurar una copia?" | Restaurar un archivo de ayer y medir cuánto tardan | Revisión de cómo se copia y cómo se recupera un sistema, con prioridades |
+
+Pipeline por video: `voz.py` → `boca.py X.mp3 X-boca.js` → entrada en `PIECES` de `musica.py` → `python3 video/musica.py X` → `node video/render.js X`.
+
 ### Descartado: "La factura que no tenés que pagar" (~45 s, ~100 palabras)
 
 La estafa por mail no lleva a ningún servicio de Ynera. Queda como ejemplo de estructura (gancho, 3 señales, qué hacer).

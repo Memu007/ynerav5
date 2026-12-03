@@ -1,0 +1,11 @@
+Tu informe de la semana se arma copiando números entre archivos. Y cada semana da distinto.
+
+Soy Brote, de Inera. Pasa seguido: cada archivo guarda su propia copia del número.
+
+Ventas dice cuarenta y ocho mil. Contabilidad, cuarenta y seis. Y el informe, cuarenta y nueve.
+
+Nadie se equivocó a propósito. Alguien copió el número antes de que cambiara.
+
+Hacé esta prueba: pedile el total del mes a dos personas. Si no coinciden, ahí está el problema.
+
+En Inera conectamos las fuentes de un informe y armamos un panel que se actualiza con reglas acordadas. La primera charla es gratis.
