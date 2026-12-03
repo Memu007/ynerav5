@@ -555,6 +555,63 @@ html.motion.carousel .car-ind{display:flex;align-items:center;gap:16px;margin-to
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;animation:none!important}
 }
+
+/* ---------- FORMULARIO DE CONTACTO (sobre papel, en #contacto) ---------- */
+.y-form{
+  --y-error:#8C1F1F;
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:22px clamp(16px,2.4vw,28px);
+  max-width:46rem;
+  margin-top:clamp(40px,5vw,72px);
+  padding:clamp(20px,3.4vw,44px);
+  background:var(--papel-2);
+  color:var(--tinta);
+  font-family:var(--f);
+}
+.y-full{grid-column:1/-1}
+.y-field{display:grid;gap:8px;align-content:start;min-width:0}
+.y-field label{font:620 17px/1.3 var(--f)}
+.y-field input,
+.y-field textarea{
+  width:100%;
+  padding:14px;
+  background:var(--papel);
+  color:var(--tinta);
+  border:1.5px solid var(--linea);
+  border-radius:0;
+  font:400 17px/1.4 var(--f);
+  appearance:none;
+  -webkit-appearance:none;
+  transition:border-color .2s;
+}
+.y-field textarea{min-height:10rem;resize:vertical;line-height:1.5}
+.y-field input::placeholder,
+.y-field textarea::placeholder{color:var(--gris);opacity:.85}
+.y-field input:hover,
+.y-field textarea:hover{border-color:rgb(23 19 31/.4)}
+.y-field input:focus-visible,
+.y-field textarea:focus-visible{border-color:var(--tinta);outline:2px solid var(--tinta);outline-offset:2px}
+.y-field.is-invalid input,
+.y-field.is-invalid textarea{border-color:var(--y-error)}
+.y-error{color:var(--y-error);font-size:16px;line-height:1.35}
+.y-consent{display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;color:var(--gris);font-size:16px;line-height:1.45}
+.y-consent input{flex:none;width:20px;height:20px;margin:2px 0 0;accent-color:var(--musgo)}
+.y-consent .y-error{flex-basis:100%;margin-top:2px}
+.y-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px}
+.y-submit{cursor:pointer;font-family:var(--f)}
+.y-submit[disabled]{opacity:.6;cursor:progress}
+.y-status{min-height:1.5em;margin:0;font-size:17px;line-height:1.4}
+.y-status.ok{color:var(--musgo);font-weight:560}
+.y-status.err{color:var(--y-error)}
+.y-alt{margin:0;color:var(--gris);font-size:16px}
+.y-alt a{color:var(--tinta)}
+/* trampa anti-spam: fuera de pantalla, no ocupa celda en la rejilla */
+.y-hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0;overflow:hidden}
+@media (max-width:640px){
+  .y-form{grid-template-columns:1fr}
+  .y-actions .btn{width:100%}
+}
 </style>
 <link rel="stylesheet" href="typography.css?v=carga-1">
 
@@ -782,7 +839,46 @@ html.motion.carousel .car-ind{display:flex;align-items:center;gap:16px;margin-to
       <p class="lede poem" data-copy="121">Una primera conversación, sin costo.</p>
       <p class="lede" data-copy="122">Nos cuentas qué proceso está frenando a tu equipo. Vemos si podemos ayudarte y qué información necesitamos para proponer una primera entrega.</p>
     </div>
-    <p class="contact-pending"><a href="mailto:info@yneralabs.com">info@yneralabs.com</a></p>
+
+    <!-- Formulario de contacto (Web3Forms, plan gratuito). Sustituye TU_ACCESS_KEY por tu clave. -->
+    <form class="y-form" id="y-contact-form" method="post" action="https://api.web3forms.com/submit" novalidate>
+      <input type="hidden" name="access_key" value="40dc2ab9-d44e-47c6-b831-666095e2a735">
+      <input type="hidden" name="subject" value="Consulta web Ynera">
+      <input type="hidden" name="from_name" value="Web Ynera">
+      <input type="checkbox" name="botcheck" class="y-hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+      <div class="y-field">
+        <label for="y-name" data-t="name">Nombre o empresa</label>
+        <input id="y-name" name="name" type="text" autocomplete="organization" maxlength="120" required>
+      </div>
+
+      <div class="y-field">
+        <label for="y-email" data-t="email">Correo electrónico</label>
+        <input id="y-email" name="email" type="email" autocomplete="email" maxlength="160" required>
+      </div>
+
+      <div class="y-field y-full">
+        <label for="y-topic" data-t="topic">Motivo de consulta</label>
+        <input id="y-topic" name="topic" type="text" maxlength="140" data-t-ph="topicPh" placeholder="Por ejemplo: informes que no coinciden" required>
+      </div>
+
+      <div class="y-field y-full">
+        <label for="y-message" data-t="message">Descripción detallada</label>
+        <textarea id="y-message" name="message" rows="6" maxlength="3000" data-t-ph="messagePh" placeholder="Cuéntanos qué proceso está frenando a tu equipo." required></textarea>
+      </div>
+
+      <label class="y-consent y-full">
+        <input type="checkbox" name="consent" required>
+        <span data-t="consent">Acepto que Ynera use estos datos solo para responder mi consulta.</span>
+      </label>
+
+      <div class="y-actions y-full">
+        <button class="btn btn-fill y-submit" type="submit">Solicitar consulta sin costo</button>
+        <p class="y-status" role="status" aria-live="polite"></p>
+      </div>
+
+      <p class="y-alt y-full"><span data-t="alt">También puedes escribir a </span><a href="mailto:info@yneralabs.com">info@yneralabs.com</a></p>
+    </form>
   </div>
 </section>
 
@@ -906,5 +1002,137 @@ window.YneraStepLabel=n=>{const c=window.YneraUI[document.documentElement.lang];
 })();
 </script>
 
+<script>
+/* Formulario de contacto · envío con Web3Forms (plan gratuito).
+   Traducción propia: lee <html lang> y reacciona a 'ynera:language'.
+   No reemplaza nodos al cambiar de idioma, así que lo escrito se conserva. */
+(() => {
+  const form = document.getElementById('y-contact-form');
+  if (!form) return;
+
+  const T = {
+    es: {
+      name: 'Nombre o empresa',
+      email: 'Correo electrónico',
+      topic: 'Motivo de consulta',
+      topicPh: 'Por ejemplo: informes que no coinciden',
+      message: 'Descripción detallada',
+      messagePh: 'Cuéntanos qué proceso está frenando a tu equipo.',
+      consent: 'Acepto que Ynera use estos datos solo para responder mi consulta.',
+      submit: 'Solicitar consulta sin costo',
+      sending: 'Enviando…',
+      alt: 'También puedes escribir a ',
+      required: 'Este campo es obligatorio.',
+      invalidEmail: 'Escribe un correo válido, por ejemplo nombre@empresa.com.',
+      needConsent: 'Necesitamos tu consentimiento para responderte.',
+      ok: 'Recibido. Te respondemos en 1 o 2 días hábiles.',
+      fail: 'No se pudo enviar. Inténtalo de nuevo o escribe a info@yneralabs.com.',
+      subject: 'Consulta web Ynera: '
+    },
+    en: {
+      name: 'Name or company',
+      email: 'Email',
+      topic: 'Reason for contact',
+      topicPh: 'For example: reports that do not match',
+      message: 'Detailed description',
+      messagePh: 'Tell us which process is slowing your team down.',
+      consent: 'I agree that Ynera may use this data only to reply to my enquiry.',
+      submit: 'Request a free consultation',
+      sending: 'Sending…',
+      alt: 'You can also write to ',
+      required: 'This field is required.',
+      invalidEmail: 'Enter a valid email, for example name@company.com.',
+      needConsent: 'We need your consent to reply.',
+      ok: 'Received. We will reply within 1–2 business days.',
+      fail: 'Could not send. Try again or write to info@yneralabs.com.',
+      subject: 'Ynera website enquiry: '
+    }
+  };
+
+  const t = () => T[(document.documentElement.lang || 'es').slice(0, 2)] || T.es;
+  const status = form.querySelector('.y-status');
+  const button = form.querySelector('.y-submit');
+  let sending = false;
+  let lastStatusKey = '';
+
+  function apply() {
+    const d = t();
+    form.querySelectorAll('[data-t]').forEach(el => { el.textContent = d[el.dataset.t]; });
+    form.querySelectorAll('[data-t-ph]').forEach(el => { el.placeholder = d[el.dataset.tPh]; });
+    form.querySelectorAll('.y-error[data-key]').forEach(el => { el.textContent = d[el.dataset.key]; });
+    if (!sending) button.textContent = d.submit;
+    if (lastStatusKey) status.textContent = d[lastStatusKey];
+  }
+
+  function clearErrors() {
+    form.querySelectorAll('.y-error').forEach(n => n.remove());
+    form.querySelectorAll('.is-invalid').forEach(n => n.classList.remove('is-invalid'));
+    form.querySelectorAll('[aria-invalid]').forEach(n => n.removeAttribute('aria-invalid'));
+  }
+
+  function showError(input, key) {
+    const wrap = input.closest('.y-field') || input.closest('.y-consent');
+    if (wrap.classList.contains('y-field')) wrap.classList.add('is-invalid');
+    const s = document.createElement('span');
+    s.className = 'y-error';
+    s.dataset.key = key;
+    s.textContent = t()[key];
+    input.setAttribute('aria-invalid', 'true');
+    wrap.appendChild(s);
+  }
+
+  function validate() {
+    clearErrors();
+    let first = null;
+    form.querySelectorAll('[required]').forEach(el => {
+      let key = '';
+      if (el.type === 'checkbox') { if (!el.checked) key = 'needConsent'; }
+      else if (!el.value.trim()) key = 'required';
+      else if (el.type === 'email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(el.value.trim())) key = 'invalidEmail';
+      if (key) { showError(el, key); first = first || el; }
+    });
+    if (first) first.focus();
+    return !first;
+  }
+
+  function setStatus(key, cls) {
+    lastStatusKey = key;
+    status.className = 'y-status' + (cls ? ' ' + cls : '');
+    status.textContent = key ? t()[key] : '';
+  }
+
+  form.addEventListener('submit', e => {
+    e.preventDefault(); // sin JS el formulario se envía igualmente por su action
+    setStatus('');
+    if (!validate()) return;
+
+    sending = true;
+    button.disabled = true;
+    button.textContent = t().sending;
+
+    const data = new FormData(form);
+    data.delete('consent');
+    data.set('subject', t().subject + (data.get('topic') || '').toString().trim());
+    data.set('page_lang', (document.documentElement.lang || 'es').slice(0, 2));
+
+    fetch(form.action, { method: 'POST', body: data, headers: { Accept: 'application/json' } })
+      .then(r => r.json())
+      .then(res => {
+        if (!res.success) throw new Error(res.message || 'error');
+        form.reset();
+        setStatus('ok', 'ok');
+      })
+      .catch(() => setStatus('fail', 'err'))
+      .finally(() => {
+        sending = false;
+        button.disabled = false;
+        button.textContent = t().submit;
+      });
+  });
+
+  addEventListener('ynera:language', apply);
+  apply();
+})();
+</script>
 
 </body></html>
