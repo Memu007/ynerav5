@@ -296,3 +296,8 @@ html.on-paper .brand{color:#51406A}
 .car-light::before{content:"";position:absolute;left:-110px;top:-110px;width:220px;height:220px;background:radial-gradient(circle,rgb(255 230 170/.5),rgb(217 190 133/.16) 28%,transparent 62%);mix-blend-mode:screen}
 .car-light::after{content:"";position:absolute;right:0;top:-1px;width:190px;height:3px;border-radius:3px;background:linear-gradient(90deg,transparent,#ffe9b8);box-shadow:0 0 12px rgb(255 226 160/.7)}
 @media(max-width:599px){#proceso.cine .step::before{font-size:170px;right:8%;top:.1em}}
+/* Botón de LinkedIn en las tarjetas de los socios */
+.person .in-link{display:inline-flex;align-items:center;gap:10px;margin-top:8px;padding:6px 14px 6px 6px;border:1.5px solid var(--c);color:var(--tinta);text-decoration:none;font:560 16px/1 var(--f);transition:background-color .2s,color .2s}
+.person .in-link svg{flex:none;width:28px;height:28px;padding:6px;background:var(--c);fill:#fff;transition:background-color .2s,fill .2s}
+.person .in-link:hover{background:var(--c);color:#fff}
+.person .in-link:hover svg{background:#fff;fill:var(--c)}
