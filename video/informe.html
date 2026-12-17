@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ynera · el informe distinto</title>
+<!--
+  TikTok de 45 s: "El informe que da distinto cada semana". Guion en guion-informe.txt, guía en BROTE.md.
+  Exportar: python3 video/boca.py video/voz-informe.mp3 video/informe-boca.js
+            python3 video/musica.py informe && node video/render.js informe
+  Los archivos y números son ilustrativos, no datos de clientes.
+  Los tiempos son segundos del video: los de Whisper sobre la voz + 0,6 s (VIDEO.voice.at).
+-->
+<link rel="stylesheet" href="base.css">
+<style>
+/* Zonas fijas: subtítulo arriba (220–540), contenido en el medio (600–1130), Brote abajo.
+   Debajo de 1520 y a la derecha tapan los botones de TikTok. */
+#sub{position:absolute;left:60px;right:60px;top:220px;z-index:20}
+#sub p{position:absolute;inset:0 0 auto;text-align:center;font-weight:700;font-size:108px;letter-spacing:-.035em;line-height:1;
+  text-shadow:0 8px 40px rgb(0 0 0/.7)}
+#sub span{display:inline-block}
+#brote{position:absolute;overflow:visible;z-index:10}
+.card{top:600px}
+.row{padding:26px 0}
+.alert{z-index:5}
+.sello{font-size:40px;font-weight:700;letter-spacing:.08em;color:var(--alerta);border:5px solid var(--alerta);border-radius:14px;padding:6px 18px;rotate:-8deg}
+.cuenta{margin-top:26px;font-size:52px;font-weight:600}
+.cuenta b{color:var(--alerta)}
+.who small.a{display:block}
+/* Escenas 2 a 6: el contenido va a la derecha y deja a la izquierda una columna para Brote. */
+.angosta .card,.angosta .alert,.angosta .proof{left:330px}
+.angosta .row{font-size:40px}
+.angosta .step{font-size:40px}
+.angosta .chips span{font-size:38px;padding:18px 26px}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 · Gancho (0–7,5 s): el mismo total, con dos números según el archivo. -->
+<section class="sc" data-in="0" data-out="7.5">
+  <canvas class="bg" data-seq="corteza" width="1080" height="1920"></canvas>
+  <div class="shade full"></div>
+  <div class="card">
+    <h4>informe_semana.xlsx</h4>
+    <div class="row"><div class="who">Total del mes<small>cada semana, otro número</small></div>
+      <span class="swap" style="--x:6.18"><span class="st no">48.000</span><span class="st no">49.000</span></span></div>
+  </div>
+</section>
+
+<!-- 2 · Presentación (7,5–13,6 s): cada archivo guarda su propia copia. -->
+<section class="sc angosta" data-in="7.5" data-out="13.6">
+  <canvas class="bg" data-seq="semilla" width="1080" height="1920"></canvas>
+  <div class="shade full"></div>
+  <div class="card">
+    <h4>Cada archivo, su copia</h4>
+    <div class="row a rise" style="--d:10.98"><div class="who">ventas.xlsx<small>copia del número</small></div><span class="st no a pop" style="--d:11.54">Propia</span></div>
+    <div class="row a rise" style="--d:11.9"><div class="who">contabilidad.xlsx<small>copia del número</small></div><span class="st no a pop" style="--d:12.22">Propia</span></div>
+    <div class="row a rise" style="--d:12.64"><div class="who">informe.xlsx<small>copia del número</small></div><span class="st no a pop" style="--d:13.0">Propia</span></div>
+  </div>
+</section>
+
+<!-- 3 · Tres totales (13,6–20,4 s). -->
+<section class="sc angosta" data-in="13.6" data-out="20.4">
+  <canvas class="bg" data-seq="corteza" width="1080" height="1920"></canvas>
+  <div class="shade full"></div>
+  <div class="card">
+    <h4>Total del mes</h4>
+    <div class="row a rise" style="--d:14.1"><div class="who">Ventas<small>ventas.xlsx</small></div><span class="st no a pop" style="--d:14.86">48.000</span></div>
+    <div class="row a rise" style="--d:16.26"><div class="who">Contabilidad<small>contabilidad.xlsx</small></div><span class="st no a pop" style="--d:17.14">46.000</span></div>
+    <div class="row a rise" style="--d:18.54"><div class="who">Informe<small>informe.xlsx</small></div><span class="st no a pop" style="--d:19.5">49.000</span></div>
+  </div>
+</section>
+
+<!-- 4 · Nadie se equivocó (20,4–25,1 s): alguien copió el número antes de que cambiara. -->
+<section class="sc angosta" data-in="20.4" data-out="25.1">
+  <canvas class="bg" data-seq="raices" width="1080" height="1920"></canvas>
+  <div class="shade full"></div>
+  <div class="card a rise" style="--d:20.5">
+    <h4>Cómo pasó</h4>
+    <div class="row a rise" style="--d:21.3"><div class="who">Cada uno hizo su parte<small>sin mala intención</small></div><span class="st ok a pop" style="--d:21.66">Bien</span></div>
+    <div class="row a rise" style="--d:22.9"><div class="who">Copia del lunes<small>se pegó en el informe</small></div><span class="st no a pop" style="--d:23.06">48.000</span></div>
+    <div class="row a rise" style="--d:24.0"><div class="who">Número de hoy<small>cambió después</small></div><span class="st ok a pop" style="--d:24.76">46.000</span></div>
+  </div>
+</section>
+
+<!-- 5 · La prueba que puede hacer cualquiera (25,1–32,5 s). -->
+<section class="sc angosta" data-in="25.1" data-out="32.5" style="--c:var(--ok)">
+  <canvas class="bg" data-seq="copa" width="1080" height="1920"></canvas>
+  <div class="shade full"></div>
+  <div class="proof" style="top:600px">
+    <span class="pill a pop" style="--d:26.24">Hacé esta prueba</span>
+    <div class="steps" style="margin-top:30px">
+      <div class="step a rise" style="--d:26.98"><i>1</i>Pedí el total del mes</div>
+      <div class="step a rise" style="--d:28.74"><i>2</i>A dos personas</div>
+    </div>
+    <div class="chips" style="margin-top:30px">
+      <span class="a pop" style="--d:30.26;color:var(--alerta)">Si no coinciden</span>
+      <span class="a pop" style="--d:31.78;color:var(--alerta)">Ahí está</span>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · El servicio (32,5–39,2 s): panel con fuentes conectadas y reglas acordadas. -->
+<section class="sc angosta" data-in="32.5" data-out="39.2">
+  <canvas class="bg" data-seq="corteza" width="1080" height="1920"></canvas>
+  <div class="shade full"></div>
+  <div class="card a pop" style="--d:33.3">
+    <h4>Panel del informe · Ynera</h4>
+    <div class="row a rise" style="--d:34.14"><div class="who">Ventas<small class="a pop" style="--d:34.38">Fuente</small></div>
+      <span class="swap" style="--x:36.46"><span class="st no">Copia</span><span class="st ok">Conectada</span></span></div>
+    <div class="row a rise" style="--d:34.7"><div class="who">Contabilidad<small class="a pop" style="--d:34.86">Fuente</small></div>
+      <span class="swap" style="--x:36.7"><span class="st no">Copia</span><span class="st ok">Conectada</span></span></div>
+    <div class="row a rise" style="--d:35.04"><div class="who">Informe<small class="a pop" style="--d:35.5">Una sola</small></div>
+      <span class="swap" style="--x:36.9"><span class="st no">Copia</span><span class="st ok">Conectada</span></span></div>
+    <div class="chips" style="margin-top:20px">
+      <span class="a pop" style="--d:37.12">Se actualiza</span>
+      <span class="a pop" style="--d:37.86">Reglas acordadas</span>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · Cierre (39,2–45 s). -->
+<section class="sc" data-in="39.2" data-out="99">
+  <canvas class="bg" data-seq="bosque" width="1080" height="1920"></canvas>
+  <div class="shade full"></div>
+  <svg class="logo a pop" style="--d:39.3;left:190px;top:620px;width:700px" viewBox="-4 -4 491 118" aria-label="Ynera"><use href="#lockup"/></svg>
+  <p style="position:absolute;left:0;right:0;top:860px;text-align:center">
+    <span class="pill a pop" style="--d:40.66;--c:var(--ok);font-size:44px">Primera charla gratis</span>
+  </p>
+  <p style="position:absolute;left:0;right:0;top:980px;text-align:center"><span class="cta a rise" style="--d:39.8">yneralabs.com</span></p>
+</section>
+
+<div id="sub"></div>
+<svg id="brote" aria-label="Brote"></svg>
+<div id="flash"></div>
+<div id="bar"></div>
+</div>
+
+<script>window.VIDEO = { duration: 45, cuts: [7.5, 13.6, 20.4, 25.1, 32.5, 39.2], drop: 7.5, voice: { src: 'voz-informe.mp3', at: 0.6 } };</script>
+<script src="base.js"></script>
+<script src="brote.js"></script>
+<script src="informe-boca.js"></script>
+<script>
+const ROJO = 'var(--alerta)', VERDE = 'var(--ok)', NARANJA = 'var(--root)';
+
+// [texto, segundo de cada palabra, color de las *palabras* resaltadas]. 0: ya está en el primer cuadro.
+const FRASES = [
+  ['El informe que da *distinto* cada semana', 0, ROJO],
+  ['se arma *copiando*', [2.32, 2.66, 2.88], ROJO],
+  ['números entre archivos', [3.62, 4.06, 4.42]],
+  ['y cada semana', [5.36, 5.42, 5.7]],
+  ['da *distinto*', [6.18, 6.52], ROJO],
+  ['Soy *Brote*, de *Ynera*', [7.76, 7.88, 8.58, 8.8], VERDE],
+  ['Pasa seguido', [9.62, 9.88]],
+  ['cada *archivo* guarda', [10.78, 10.98, 11.54], NARANJA],
+  ['su propia *copia*', [11.96, 12.22, 12.64], NARANJA],
+  ['del número', [13.0, 13.16]],
+  ['*Ventas* dice', [14.1, 14.5], NARANJA],
+  ['*48.000*', [14.86], ROJO],
+  ['*Contabilidad*', [16.26], NARANJA],
+  ['*46.000*', [17.14], ROJO],
+  ['Y el *informe*', [18.0, 18.28, 18.54], NARANJA],
+  ['*49.000*', [19.5], ROJO],
+  ['Nadie se equivocó', [20.68, 21.04, 21.32]],
+  ['a propósito', [21.66, 21.86]],
+  ['Alguien *copió*', [22.68, 23.06], ROJO],
+  ['el número antes', [23.4, 23.64, 23.96]],
+  ['de que *cambiara*', [24.38, 24.54, 24.76], ROJO],
+  ['Hacé esta *prueba*', [25.16, 25.98, 26.24], VERDE],
+  ['Pedile el *total*', [26.98, 27.38, 27.64], NARANJA],
+  ['del mes a dos', [27.92, 28.2, 28.4, 28.74]],
+  ['*personas*', [28.98], NARANJA],
+  ['Si no *coinciden*', [29.92, 30.08, 30.26], ROJO],
+  ['ahí está', [31.18, 31.32]],
+  ['el *problema*', [31.54, 31.78], ROJO],
+  ['En *Ynera*', [32.68, 32.9], VERDE],
+  ['conectamos', [33.76]],
+  ['las *fuentes*', [34.14, 34.38], VERDE],
+  ['de un informe', [34.7, 34.86, 35.04]],
+  ['y armamos', [35.5, 35.82]],
+  ['un *panel*', [36.24, 36.46], VERDE],
+  ['que se actualiza', [36.7, 36.88, 37.12]],
+  ['con reglas', [37.54, 37.86]],
+  ['*acordadas*', [38.26], VERDE],
+  ['La primera charla', [39.34, 39.6, 39.9]],
+  ['es *gratis*', [40.36, 40.66], VERDE],
+];
+
+const mover = brote({
+  voz: window.VIDEO.voice.at,
+  // [segundo, centro x, centro y, ancho, duración]. En las escenas 2 a 6 vive en la columna de la izquierda
+  // (x 170, 280 px) y salta a la altura de lo que se nombra. Antes de cada corte se va por la derecha y entra por la izquierda.
+  lugar: [
+    [-1, 540, 1250, 620],                                                // gancho: grande y al centro
+    [7.1, 540, 1250, 480],                                               // "Soy Brote": todavía no hay tarjeta
+    [10.5, 170, 790, 280], [11.6, 170, 975, 280], [12.4, 170, 1160, 280], // los tres archivos
+    [13.2, 1300, 1160, 280], [13.6, -200, 790, 280, 0], [13.65, 170, 790, 280], // corte: sale y entra
+    [15.8, 170, 975, 280], [18.1, 170, 1160, 280],                       // los tres totales
+    [20.0, 1300, 1160, 280], [20.4, -200, 790, 280, 0], [20.45, 170, 790, 280],
+    [22.6, 170, 975, 280], [23.8, 170, 1160, 280],                       // cómo pasó
+    [24.7, 1300, 1160, 280], [25.1, -200, 670, 280, 0], [25.15, 170, 670, 280],
+    [26.7, 170, 780, 280], [28.5, 170, 925, 280], [30.4, 170, 1060, 280], // pasos y chips
+    [32.1, 1300, 1060, 280], [32.5, -200, 830, 280, 0], [32.55, 170, 830, 280],
+    [34.4, 170, 975, 280], [35.9, 170, 1115, 280],                       // baja por la lista mientras se conecta
+    [38.8, 1300, 1115, 280], [39.2, -200, 1370, 440, 0], [39.25, 540, 1370, 440], // cierre al centro
+  ],
+  poses: [[-1, 'normal'], [6.18, 'alerta'], [7.76, 'saluda'], [9.62, 'duda'], [10.78, 'senala'],
+          [19.5, 'alerta'], [20.68, 'normal'], [22.68, 'duda'], [24.76, 'alerta'],
+          [25.16, 'senala'], [32.55, 'normal'], [33.76, 'senala'], [38.26, 'contento']],
+  golpes: [0.6, 6.18, 7.88, 14.86, 17.14, 19.5, 23.06, 24.76, 26.24, 30.26, 31.78, 33.76, 36.46, 40.66],
+  parpadeos: [1.8, 4.9, 9.0, 12.6, 15.0, 18.5, 22.2, 27.0, 30.0, 34.0, 37.0, 43.0],
+});
+const subs = subtitulos(FRASES);
+// El ritmo ya sacude la cámara en VIDEO.drop; estos son los otros momentos fuertes.
+const punch = camara([6.18, 14.86, 17.14, 19.5, 23.06, 24.76, 30.26, 36.46, 40.66]);
+
+const seekBase = window.seek;
+window.seek = t => { seekBase(t); mover(t); subs(t); punch(t); };
+window.ready.then(() => window.seek(Number(new URLSearchParams(location.search).get('t') || 0)));
+</script>
+</body>
+</html>

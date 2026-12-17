@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Ynera · el asistente de documentos</title>
+<!--
+  TikTok de 47,5 s: "Tu equipo responde todos los días las mismas preguntas". Guion en guion-asistente.txt, guía en BROTE.md.
+  Exportar: python3 video/boca.py video/voz-asistente.mp3 video/asistente-boca.js
+            python3 video/musica.py asistente && node video/render.js asistente
+  Las preguntas y documentos son ilustrativos, no datos de clientes.
+  Los tiempos son segundos del video: los de Whisper sobre la voz + 0,6 s (VIDEO.voice.at).
+-->
+<link rel="stylesheet" href="base.css">
+<style>
+/* Zonas fijas: subtítulo arriba (220–540), contenido en el medio (600–1130), Brote abajo.
+   Debajo de 1520 y a la derecha tapan los botones de TikTok. */
+#sub{position:absolute;left:60px;right:60px;top:220px;z-index:20}
+#sub p{position:absolute;inset:0 0 auto;text-align:center;font-weight:700;font-size:108px;letter-spacing:-.035em;line-height:1;
+  text-shadow:0 8px 40px rgb(0 0 0/.7)}
+#sub span{display:inline-block}
+#brote{position:absolute;overflow:visible;z-index:10}
+.card{top:600px}
+.row{padding:26px 0}
+.alert{z-index:5}
+.sello{font-size:40px;font-weight:700;letter-spacing:.08em;color:var(--alerta);border:5px solid var(--alerta);border-radius:14px;padding:6px 18px;rotate:-8deg}
+.cuenta{margin-top:26px;font-size:52px;font-weight:600}
+.cuenta b{color:var(--alerta)}
+.who small.a{display:block}
+/* Escenas 2 a 6: el contenido va a la derecha y deja a la izquierda una columna para Brote. */
+.angosta .card,.angosta .alert,.angosta .proof{left:330px}
+.angosta .row{font-size:40px}
+.angosta .step{font-size:40px}
+.angosta .chips span{font-size:38px;padding:18px 26px}
+</style>
+</head>
+<body>
+<div id="stage">
+
+<!-- 1 · Gancho (0–8,5 s): la misma pregunta, otra vez. -->
+<section class="sc" data-in="0" data-out="8.5">
+  <canvas class="bg" data-seq="corteza" width="1080" height="1920"></canvas>
+  <div class="shade full"></div>
+  <div class="card">
+    <div class="chat">
+      <p class="msg user">¿Cómo pido vacaciones?</p>
+      <p class="msg user a pop" style="--d:2.82">¿Cómo pido vacaciones?</p>
+      <p class="msg user a pop" style="--d:3.66">¿Cómo pido vacaciones?</p>
+    </div>
+  </div>
+</section>
+
+<!-- 2 · Presentación (8,5–12,6 s). -->
+<section class="sc angosta" data-in="8.5" data-out="12.6">
+  <canvas class="bg" data-seq="semilla" width="1080" height="1920"></canvas>
+  <div class="shade full"></div>
+  <div class="card a pop" style="--d:10.86">
+    <h4>Pregunta repetida</h4>
+    <div class="row a rise" style="--d:11.06"><div class="who">¿Cómo pido vacaciones?<small>ya la respondieron muchas veces</small></div><span class="st no a pop" style="--d:11.78">Buscando</span></div>
+  </div>
+</section>
+
+<!-- 3 · Dónde está la respuesta (12,6–17,4 s). -->
+<section class="sc angosta" data-in="12.6" data-out="17.4">
+  <canvas class="bg" data-seq="corteza" width="1080" height="1920"></canvas>
+  <div class="shade full"></div>
+  <div class="card">
+    <h4>¿Dónde está la respuesta?</h4>
+    <div class="row a rise" style="--d:13.0"><div class="who">Un PDF<small>reglamento.pdf</small></div><span class="st no a pop" style="--d:13.6">Perdido</span></div>
+    <div class="row a rise" style="--d:14.56"><div class="who">Un mail<small>de hace meses</small></div><span class="st no a pop" style="--d:14.96">Enterrado</span></div>
+    <div class="row a rise" style="--d:15.94"><div class="who">La cabeza de alguien<small>sin escribir</small></div><span class="st no a pop" style="--d:16.74">Solo ahí</span></div>
+  </div>
+</section>
+
+<!-- 4 · El asistente (17,4–24,6 s): lee los documentos, contesta, y si no está seguro pasa a una persona. -->
+<section class="sc angosta" data-in="17.4" data-out="24.6">
+  <canvas class="bg" data-seq="copa" width="1080" height="1920"></canvas>
+  <div class="shade full"></div>
+  <div class="card a rise" style="--d:17.76">
+    <div class="chat">
+      <p class="msg user" data-type="¿Cómo pido vacaciones?" data-from="18.0" data-to="19.4"></p>
+      <div class="msg bot">
+        <span class="dots" data-show="19.5" data-hide="20.5"><i></i><i></i><i></i></span>
+        <span data-type="Con 15 días de aviso, según el reglamento." data-from="20.58" data-to="21.9"></span>
+        <div class="chip a rise" style="--d:22.0">📄 reglamento.pdf · pág. 7</div>
+      </div>
+      <p class="human a pop" style="--d:23.34">↗ Si no sabe, pasa a una persona</p>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · La prueba (24,6–32,3 s). -->
+<section class="sc angosta" data-in="24.6" data-out="32.3" style="--c:var(--ok)">
+  <canvas class="bg" data-seq="raices" width="1080" height="1920"></canvas>
+  <div class="shade full"></div>
+  <div class="proof" style="top:600px">
+    <span class="pill a pop" style="--d:25.7">Hacé esta prueba</span>
+    <div class="steps" style="margin-top:30px">
+      <div class="step a rise" style="--d:27.28"><i>1</i>Anotá cinco preguntas</div>
+      <div class="step a rise" style="--d:28.94"><i>2</i>Las que más te hacen</div>
+    </div>
+    <div class="chips" style="margin-top:30px">
+      <span class="a pop" style="--d:31.34">Esas son las candidatas</span>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · El servicio (32,3–43,2 s): conjunto definido de documentos, pruebas con preguntas reales, revisión humana. -->
+<section class="sc angosta" data-in="32.3" data-out="43.2">
+  <canvas class="bg" data-seq="corteza" width="1080" height="1920"></canvas>
+  <div class="shade full"></div>
+  <div class="card a pop" style="--d:32.9">
+    <h4>Asistente de documentos · Ynera</h4>
+    <div class="row a rise" style="--d:35.38"><div class="who">Tus documentos<small>los que se eligen juntos</small></div>
+      <span class="swap" style="--x:36.02"><span class="st no">Suelto</span><span class="st ok">Definido</span></span></div>
+    <div class="row a rise" style="--d:37.18"><div class="who">Pruebas reales<small>con tus preguntas</small></div>
+      <span class="swap" style="--x:38.32"><span class="st no">Sin probar</span><span class="st ok">Probado</span></span></div>
+    <div class="row a rise" style="--d:38.98"><div class="who">Revisión humana<small>antes de usarlo</small></div>
+      <span class="swap" style="--x:40.34"><span class="st no">Solo IA</span><span class="st ok">Revisado</span></span></div>
+    <div class="row a rise" style="--d:41.2"><div class="who">Si no conviene<small>te lo decimos</small></div>
+      <span class="st ok a pop" style="--d:42.48">Claro</span></div>
+  </div>
+</section>
+
+<!-- Cierre (43.2 s en adelante). -->
+<section class="sc" data-in="43.2" data-out="99">
+  <canvas class="bg" data-seq="bosque" width="1080" height="1920"></canvas>
+  <div class="shade full"></div>
+  <svg class="logo a pop" style="--d:43.3;left:190px;top:620px;width:700px" viewBox="-4 -4 491 118" aria-label="Ynera"><use href="#lockup"/></svg>
+  <p style="position:absolute;left:0;right:0;top:860px;text-align:center">
+    <span class="pill a pop" style="--d:44.66;--c:var(--ok);font-size:44px">Primera charla gratis</span>
+  </p>
+  <p style="position:absolute;left:0;right:0;top:980px;text-align:center"><span class="cta a rise" style="--d:43.8">yneralabs.com</span></p>
+</section>
+
+<div id="sub"></div>
+<svg id="brote" aria-label="Brote"></svg>
+<div id="flash"></div>
+<div id="bar"></div>
+</div>
+
+<script>window.VIDEO = { duration: 47.5, cuts: [8.5, 12.6, 17.4, 24.6, 32.3, 43.2], drop: 8.5, voice: { src: 'voz-asistente.mp3', at: 0.6 } };</script>
+<script src="base.js"></script>
+<script src="brote.js"></script>
+<script src="asistente-boca.js"></script>
+<script>
+const ROJO = 'var(--alerta)', VERDE = 'var(--ok)', NARANJA = 'var(--root)';
+
+// [texto, segundo de cada palabra, color de las *palabras* resaltadas]. 0: ya está en el primer cuadro.
+const FRASES = [
+  ['Tu equipo responde *siempre* lo mismo', 0, ROJO],
+  ['todos los *días*', [2.38, 2.82, 3.08], ROJO],
+  ['las mismas *preguntas*', [3.28, 3.66, 4.1], ROJO],
+  ['y la *respuesta*', [4.58, 5.26, 5.56], VERDE],
+  ['ya está escrita', [5.92, 6.34, 6.54]],
+  ['en algún *documento*', [7.02, 7.26, 7.4], NARANJA],
+  ['Soy *Brote*, de *Ynera*', [8.88, 9.1, 9.7, 9.86], VERDE],
+  ['Lo difícil', [10.86, 11.06]],
+  ['es *encontrarla*', [11.5, 11.78], NARANJA],
+  ['Está en un *PDF*', [12.98, 13.22, 13.38, 13.6], NARANJA],
+  ['en un *mail*', [14.56, 14.7, 14.96], NARANJA],
+  ['o en la *cabeza*', [15.26, 15.74, 15.94, 16.16], NARANJA],
+  ['de alguien', [16.42, 16.74]],
+  ['Un *asistente*', [17.76, 18.0], VERDE],
+  ['puede *leer*', [18.68, 19.02], VERDE],
+  ['esos documentos', [19.42, 19.72]],
+  ['y *contestar*', [20.32, 20.58], VERDE],
+  ['y si no está', [21.26, 21.7, 21.86, 22.04]],
+  ['*seguro*,', [22.18], ROJO],
+  ['pasa la consulta', [23.08, 23.12, 23.34]],
+  ['a una *persona*', [23.78, 23.92, 23.98], VERDE],
+  ['Hacé esta *prueba*', [25.16, 25.42, 25.7], VERDE],
+  ['Anotá las *cinco*', [26.58, 27.02, 27.28], NARANJA],
+  ['preguntas que más', [27.66, 28.1, 28.46]],
+  ['te hacen', [28.74, 28.94]],
+  ['en una *semana*', [29.14, 29.42, 29.6], NARANJA],
+  ['Esas son las', [30.64, 30.94, 31.14]],
+  ['*candidatas*', [31.34], VERDE],
+  ['En *Ynera* armamos', [32.66, 32.84, 33.34], VERDE],
+  ['un *asistente*', [33.96, 34.2], VERDE],
+  ['para un conjunto', [34.74, 34.98, 35.38]],
+  ['de *documentos*', [35.72, 36.02], NARANJA],
+  ['Lo *probamos* con', [36.94, 37.18, 37.54], VERDE],
+  ['tus preguntas *reales*', [37.72, 37.9, 38.32], VERDE],
+  ['y una *persona*', [38.98, 39.38, 39.6], VERDE],
+  ['lo *revisa*', [40.02, 40.34], VERDE],
+  ['Si no *conviene*,', [41.2, 41.36, 41.54], ROJO],
+  ['te lo *decimos*', [42.2, 42.28, 42.48], VERDE],
+  ['La primera charla', [43.42, 43.7, 44.06]],
+  ['es *gratis*', [44.44, 44.66], VERDE],
+];
+
+const mover = brote({
+  voz: window.VIDEO.voice.at,
+  // [segundo, centro x, centro y, ancho, duración]. En las escenas del medio vive en la columna de la izquierda
+  // (x 170, 280 px) y salta a la altura de lo que se nombra. Antes de cada corte se va por la derecha y entra por la izquierda.
+  lugar: [
+    [-1, 540, 1360, 600],                                                // gancho: grande y al centro
+    [8.4, 540, 1250, 480],                                               // "Soy Brote"
+    [10.6, 170, 790, 280], [12.2, 1300, 790, 280], [12.6, -200, 790, 280, 0], [12.65, 170, 790, 280],
+    [14.3, 170, 975, 280], [15.7, 170, 1160, 280],                       // PDF, mail, cabeza
+    [17.0, 1300, 1160, 280], [17.4, -200, 720, 280, 0], [17.45, 170, 720, 280],
+    [20.2, 170, 930, 280], [22.9, 170, 1200, 280],                       // pregunta, respuesta, persona
+    [24.2, 1300, 1200, 280], [24.6, -200, 670, 280, 0], [24.65, 170, 670, 280],
+    [27.0, 170, 780, 280], [28.7, 170, 925, 280], [31.0, 170, 1060, 280],
+    [31.9, 1300, 1060, 280], [32.3, -200, 830, 280, 0], [32.35, 170, 830, 280],
+    [36.5, 170, 975, 280], [38.5, 170, 1115, 280], [40.8, 170, 1255, 280], // baja por la lista
+    [42.8, 1300, 1255, 280], [43.2, -200, 1370, 440, 0], [43.25, 540, 1370, 440],
+  ],
+  poses: [[-1, 'normal'], [2.38, 'alerta'], [8.88, 'saluda'], [10.86, 'duda'], [12.98, 'senala'],
+          [17.76, 'normal'], [18.0, 'senala'], [20.58, 'contento'], [23.08, 'senala'],
+          [25.16, 'senala'], [32.35, 'normal'], [33.34, 'senala'], [40.34, 'contento']],
+  golpes: [0.6, 2.38, 3.66, 8.92, 11.78, 13.6, 14.96, 16.74, 20.58, 23.98, 25.7, 31.34, 34.2, 38.32, 40.34, 42.48, 44.66],
+  parpadeos: [1.8, 5.0, 9.5, 12.0, 15.0, 18.5, 22.0, 27.0, 30.0, 34.0, 37.0, 46.0],
+});
+const subs = subtitulos(FRASES);
+// El ritmo ya sacude la cámara en VIDEO.drop; estos son los otros momentos fuertes.
+const punch = camara([2.38, 8.92, 11.78, 16.74, 20.58, 23.98, 25.7, 34.2, 40.34, 44.66]);
+
+const seekBase = window.seek;
+window.seek = t => { seekBase(t); mover(t); subs(t); punch(t); };
+window.ready.then(() => window.seek(Number(new URLSearchParams(location.search).get('t') || 0)));
+</script>
+</body>
+</html>
