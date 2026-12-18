@@ -602,8 +602,13 @@ html.motion.carousel .car-ind{display:flex;align-items:center;gap:16px;margin-to
 .y-submit{cursor:pointer;font-family:var(--f)}
 .y-submit[disabled]{opacity:.6;cursor:progress}
 .y-status{min-height:1.5em;margin:0;font-size:17px;line-height:1.4}
-.y-status.ok{color:var(--musgo);font-weight:560}
 .y-status.err{color:var(--y-error)}
+/* confirmación: al enviar bien ocupa el lugar del formulario */
+.y-form:not(.is-sent)>.y-done,
+.y-form.is-sent>:not(.y-done){display:none}
+.y-done h3{font-size:clamp(26px,2.1vw,34px);line-height:1.15;color:var(--musgo)}
+.y-done h3:focus-visible{outline:none}
+.y-done p{margin:12px 0 0;font-size:clamp(18px,1.3vw,19px)}
 .y-alt{margin:0;color:var(--gris);font-size:16px}
 .y-alt a{color:var(--tinta)}
 /* trampa anti-spam: fuera de pantalla, no ocupa celda en la rejilla */
@@ -884,6 +889,11 @@ html.motion.carousel .car-ind{display:flex;align-items:center;gap:16px;margin-to
       </div>
 
       <p class="y-alt y-full"><span data-t="alt">También puedes escribir a </span><a href="mailto:info@yneralabs.com">info@yneralabs.com</a></p>
+
+      <div class="y-done y-full">
+        <h3 tabindex="-1" data-t="doneTitle">Consulta recibida.</h3>
+        <p data-t="doneText">Te respondemos por correo en 1 o 2 días hábiles.</p>
+      </div>
     </form>
   </div>
 </section>
@@ -1031,7 +1041,8 @@ window.YneraStepLabel=n=>{const c=window.YneraUI[document.documentElement.lang];
       required: 'Este campo es obligatorio.',
       invalidEmail: 'Escribe un correo válido, por ejemplo nombre@empresa.com.',
       needConsent: 'Necesitamos tu consentimiento para responderte.',
-      ok: 'Recibido. Te respondemos en 1 o 2 días hábiles.',
+      doneTitle: 'Consulta recibida.',
+      doneText: 'Te respondemos por correo en 1 o 2 días hábiles.',
       fail: 'No se pudo enviar. Inténtalo de nuevo o escribe a info@yneralabs.com.',
       subject: 'Consulta web Ynera: '
     },
@@ -1049,7 +1060,8 @@ window.YneraStepLabel=n=>{const c=window.YneraUI[document.documentElement.lang];
       required: 'This field is required.',
       invalidEmail: 'Enter a valid email, for example name@company.com.',
       needConsent: 'We need your consent to reply.',
-      ok: 'Received. We will reply within 1–2 business days.',
+      doneTitle: 'Enquiry received.',
+      doneText: 'We will reply by email within 1–2 business days.',
       fail: 'Could not send. Try again or write to info@yneralabs.com.',
       subject: 'Ynera website enquiry: '
     }
@@ -1058,6 +1070,7 @@ window.YneraStepLabel=n=>{const c=window.YneraUI[document.documentElement.lang];
   const t = () => T[(document.documentElement.lang || 'es').slice(0, 2)] || T.es;
   const status = form.querySelector('.y-status');
   const button = form.querySelector('.y-submit');
+  const doneTitle = form.querySelector('.y-done h3');
   let sending = false;
   let lastStatusKey = '';
 
@@ -1126,7 +1139,9 @@ window.YneraStepLabel=n=>{const c=window.YneraUI[document.documentElement.lang];
       .then(res => {
         if (!res.success) throw new Error(res.message || 'error');
         form.reset();
-        setStatus('ok', 'ok');
+        form.classList.add('is-sent'); // la confirmación reemplaza al formulario
+        doneTitle.scrollIntoView({ block: 'center' });
+        doneTitle.focus({ preventScroll: true }); // el lector de pantalla la anuncia
       })
       .catch(() => setStatus('fail', 'err'))
       .finally(() => {
