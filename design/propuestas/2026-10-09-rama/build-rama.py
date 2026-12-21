@@ -120,7 +120,7 @@ def stroke(start, *segs, wv=SV, wh=SH, m0=1, m1=1, ramp=2):
     return U(out)
 
 # ---------- logo letters, imported verbatim ----------
-svg = (ROOT/'brand'/'ynera-lockup.svg').read_text()
+svg = (ROOT/'public'/'brand'/'ynera-lockup.svg').read_text()
 def logo(letter):
     m = re.search(r'<path id="letter-%s"([^>]*)d="([^"]+)"' % letter, svg)
     pre, d = m[1], m[2]; sx, dx = 1, 0
@@ -404,7 +404,7 @@ fb.setupPost()
 fea = 'languagesystem DFLT dflt;\nlanguagesystem latn dflt;\nfeature kern {\n' + ''.join(
     '  pos %s %s %d;\n' % (name[a], name[b], k) for (a, b), k in sorted(pairs.items())) + '} kern;\n'
 addOpenTypeFeaturesFromString(fb.font, fea)
-out = ROOT/'fonts'
+out = ROOT/'public'/'fonts'
 fb.save(str(out/'ynera-rama.ttf'))
 from fontTools.ttLib import TTFont
 f = TTFont(str(out/'ynera-rama.ttf')); f.flavor = 'woff2'; f.save(str(out/'ynera-rama.woff2'))

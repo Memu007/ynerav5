@@ -1,6 +1,6 @@
 // Run: node design/check-ambience.cjs
 const fs=require('node:fs'), vm=require('node:vm'), assert=require('node:assert/strict');
-const source=fs.readFileSync(require('node:path').join(__dirname,'../ambience.js'),'utf8');
+const source=fs.readFileSync(require('node:path').join(__dirname,'../public/ambience.js'),'utf8');
 function run(hour,search='') {
  const links=[{href:'http://127.0.0.1:8765/en.html'}];
  const context={window:{},Date:class {getHours(){return Math.floor(hour)} getMinutes(){return (hour%1)*60}},URLSearchParams,URL,location:{search,href:'http://127.0.0.1:8765/index.html'+search},document:{addEventListener(name,fn){fn()},querySelectorAll(){return links},documentElement:{dataset:{},style:{setProperty(){}}}}};

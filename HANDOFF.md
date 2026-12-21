@@ -83,7 +83,7 @@ Revisado visualmente en el carrusel a 997 px: fondo carbón con transición viol
 
 ## Identidad D aprobada · 4 de octubre de 2026
 
-Emi eligió el símbolo circular con Y en negativo seguido del nombre completo Ynera, para reforzar reconocimiento. Aplicado a cabecera, firma del árbol y pie en ES/EN; favicon y assets actualizados. Firma principal: brand/ynera-lockup.svg; nombre solo guardado como alternativa. Tinta clara sobre escena y violeta #51406A sobre papel. Detalles: brand/LOGO-D.md.
+Emi eligió el símbolo circular con Y en negativo seguido del nombre completo Ynera, para reforzar reconocimiento. Aplicado a cabecera, firma del árbol y pie en ES/EN; favicon y assets actualizados. Firma principal: public/brand/ynera-lockup.svg; nombre solo guardado como alternativa. Tinta clara sobre escena y violeta #51406A sobre papel. Detalles: docs/brand/LOGO-D.md.
 
 Cabecera de 148 px en escritorio, 126 px en móvil, 100 px hasta 360 px. La fuente Ynera Sistema anterior sigue en los títulos; la prueba más redonda fue rechazada y revertida. Párrafos y controles conservan Instrument Sans. Eliminados guiones automáticos en móvil.
 

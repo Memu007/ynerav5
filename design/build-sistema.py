@@ -7,7 +7,7 @@ from fontTools.fontBuilder import FontBuilder
 from fontTools.pens.ttGlyphPen import TTGlyphPen
 from fontTools.ttLib import newTable
 
-OUT=pathlib.Path(__file__).resolve().parents[1]/'fonts'
+OUT=pathlib.Path(__file__).resolve().parents[1]/'public'/'fonts'
 glyphs={}; widths={}; cmap={}; shapes=[]
 
 def polygon(p):

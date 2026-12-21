@@ -9,7 +9,7 @@
     nav.setAttribute('aria-label', document.documentElement.lang === 'en' ? 'Language' : 'Idioma');
     nav.replaceChildren(...['es','en'].map(lang => {
       const a = document.createElement('a');
-      const url = new URL(lang === 'en' ? 'en.html' : 'index.html', location.href);
+      const url = new URL(lang === 'en' ? 'en.html' : './', location.href);
       url.search = location.search;
       url.hash = location.hash;
       a.href = url.href;
@@ -47,7 +47,7 @@
     const schema = document.querySelector('script[type="application/ld+json"]');
     if (schema) schema.textContent = JSON.stringify(data.schemas[lang]);
     if (navigate) {
-      const url = new URL(lang === 'en' ? 'en.html' : 'index.html', location.href);
+      const url = new URL(lang === 'en' ? 'en.html' : './', location.href);
       url.search = location.search;
       url.hash = location.hash;
       history.pushState({yneraLanguage:lang}, '', url);

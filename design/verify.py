@@ -3,7 +3,7 @@ import json, re
 from pathlib import Path
 from html import unescape
 from html.parser import HTMLParser
-root = Path(__file__).resolve().parents[1]
+root = Path(__file__).resolve().parents[1]/'public'
 class Page(HTMLParser):
     def __init__(self, text):
         super().__init__(); self.ids = []; self.refs = []; self.lang = None; self.feed(text)
@@ -13,7 +13,7 @@ class Page(HTMLParser):
         if 'id' in a: self.ids.append(a['id'])
         for k in ('href', 'src'):
             if k in a: self.refs.append(a[k])
-for name, lang, other in [('index.html', 'es', 'en.html'), ('en.html', 'en', 'index.html')]:
+for name, lang, other in [('index.html', 'es', 'en.html'), ('en.html', 'en', './')]:
     text = (root/name).read_text(); page = Page(text)
     assert page.lang == lang, (name, page.lang)
     assert 'bifurcata' not in text.lower(), name + ': Ynera is the only brand name'

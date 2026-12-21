@@ -1,6 +1,6 @@
 /* Estilo compartido de los videos de Ynera. Fuentes, colores y piezas salen del sitio. */
-@font-face{font-family:"Instrument Sans";src:url(../fonts/instrument-sans.woff2) format("woff2");font-weight:400 700}
-@font-face{font-family:"Ynera Rama";src:url(../fonts/ynera-rama.woff2) format("woff2");font-weight:400}
+@font-face{font-family:"Instrument Sans";src:url(../public/fonts/instrument-sans.woff2) format("woff2");font-weight:400 700}
+@font-face{font-family:"Ynera Rama";src:url(../public/fonts/ynera-rama.woff2) format("woff2");font-weight:400}
 :root{
   --tinta:#17131F; --tinta-2:#231D2F; --papel:#E3E5DD; --papel-2:#D3D7CB;
   --luz:#EAE8EE; --luz-2:#B9B5C4;

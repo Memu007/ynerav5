@@ -4,7 +4,7 @@
 
 Firma principal: símbolo circular de tres regiones con Y en negativo, seguido del nombre completo Ynera. Lettering vectorial v3; violeta #51406A y papel #F5F1E8. Emi eligió esta composición para reforzar el nombre; la variante círculo + «nera» quedó descartada.
 
-Fuente principal: `brand/ynera-lockup.svg`. `brand/ynera-wordmark.svg` conserva el nombre solo como alternativa. `brand/ynera-simbolo.svg` y `brand/ynera-simbolo-color.svg` permiten usar el símbolo separado. Favicon con fondo papel para contraste en pestañas claras y oscuras. No afirmar exclusividad de la marca.
+Fuente principal: `public/brand/ynera-lockup.svg`. `public/brand/ynera-wordmark.svg` conserva el nombre solo como alternativa. `public/brand/ynera-simbolo.svg` y `public/brand/ynera-simbolo-color.svg` permiten usar el símbolo separado. Favicon con fondo papel para contraste en pestañas claras y oscuras. No afirmar exclusividad de la marca.
 
 ## Aplicación web
 
