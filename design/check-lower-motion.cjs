@@ -17,7 +17,7 @@ const context = {
   window: {__lenis: {scrollTo: y => {target = y;}}},
   get scrollY() {return position;}
 };
-vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname, '../lower-motion.js'), 'utf8'), context);
+vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname, '../public/lower-motion.js'), 'utf8'), context);
 clicks[1](); assert.equal(target, 300, 'next advances one panel');
 clicks[-1](); assert.equal(target, 100, 'previous clamps at the first panel');
 position = 700; clicks[1](); assert.equal(target, 700, 'next clamps at the fourth and final stage');

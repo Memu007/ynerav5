@@ -7,12 +7,14 @@ Web de la consultora Ynera: datos, ciberseguridad e IA aplicada, con alcance int
 No requiere paquetes ni compilación.
 
 ```sh
-python3 -m http.server 8765
+python3 -m http.server 8765 -d public
 ```
 
 Abrir `http://127.0.0.1:8765/`. `index.html` es español; `en.html`, inglés. El selector cambia textos sin recargar el árbol, conservando scroll y preguntas abiertas. Ambas páginas sirven como entradas directas.
 
 ## Archivos
+
+Solo se publica `public/`: la web completa vive ahí. Documentación, videos, scripts y fuentes de diseño quedan fuera y no son accesibles desde internet. Las rutas siguientes son relativas a `public/`, salvo `design/`, `docs/` y `video/`.
 
 - `index.html`, `en.html`: contenido de la web, sin test de orientación. Los compromisos acompañan las escenas de servicios del árbol; el carrusel inferior termina en la cuarta etapa.
 - `typography.css`, `fonts/`: Instrument Sans para lectura y Ynera Rama, la fuente de titulares dibujada a partir del logo (`design/propuestas/2026-10-09-rama/`). Las fuentes anteriores se conservan.
@@ -39,4 +41,4 @@ Los mensajes interactivos están en `window.YneraUI`, compartidos por ambas pág
 
 CDI es un producto propio funcional; Agroboeda es un marketplace del agro encargado por un cliente y en desarrollo. Los espacios de capturas siguen vacíos hasta contar con imágenes reales.
 
-El repositorio no confirma un dominio ni un despliegue público activo. Al confirmar el dominio, completar canonical, URLs sociales y sitemap. Ver `HANDOFF.md` y `RAILWAY.md`.
+Dominio y despliegue: `RAILWAY.md`. Historial de decisiones: `HANDOFF.md`.

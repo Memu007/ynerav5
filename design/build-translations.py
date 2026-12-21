@@ -3,7 +3,7 @@ from pathlib import Path
 from html.parser import HTMLParser
 from html import unescape
 import json,re
-root=Path(__file__).resolve().parents[1]
+root=Path(__file__).resolve().parents[1]/'public'
 void=set('area base br col embed hr img input link meta param source track wbr'.split())
 class Nodes(HTMLParser):
  def __init__(self,source):

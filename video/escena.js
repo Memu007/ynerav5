@@ -6,7 +6,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 
-const root = path.join(__dirname, '..');
+const root = path.join(__dirname, '../public');
 const out = path.join(__dirname, 'escena');
 const FRAMES = 120; // 4 s a 30 cuadros por segundo
 // Tramo de desplazamiento de cada capítulo: [selector, desde, hasta] en fracción de su alto.
